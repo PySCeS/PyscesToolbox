@@ -15,7 +15,9 @@ Usage (from any directory)::
 
 Models are read from ``../models``; one ``<MODEL>.json`` is written next to this script.
 ``branched5.json`` (1.5 MB) was gzipped afterwards (``gzip -9 -n``) to ``branched5.json.gz``.
-``branched6`` was dropped: maxima did not finish within 25 minutes.
+``branched6`` did not finish within the 25 minutes given here. Its reference was converted
+from an earlier benchmark run of the same pipeline without a time limit; see
+``convert_benchmark_reference.py``.
 """
 
 import contextlib
