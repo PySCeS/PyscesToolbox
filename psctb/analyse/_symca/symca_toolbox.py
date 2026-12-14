@@ -2,19 +2,14 @@ from __future__ import division, print_function
 from __future__ import absolute_import
 from __future__ import unicode_literals
 
-import subprocess
-from os import devnull
-from os.path import join
-# from os import mkdir
-import sys
 #from re import sub
 from pysces import ModelMap
-from sympy import Symbol, sympify, nsimplify, fraction, S
-from sympy.matrices import Matrix, diag, NonSquareMatrixError
+from sympy import Symbol, sympify, nsimplify, fraction
+from sympy.matrices import Matrix, diag
 from .ccobjects import CCBase, CCoef
+from . import polynomial_inverse
 from ...utils.misc import DotDict
 from ...utils.misc import formatter_factory
-from ...utils import ConfigReader
 from ...utils.misc import ec_list, prod_ec_list, mod_ec_list, \
                           flux_list, ss_species_list
 
@@ -228,200 +223,25 @@ class SymcaToolBox(object):
         return m
 
     @staticmethod
-    def adjugate_matrix(matrix):
+    def invert(matrix):
         """
-        Returns the adjugate matrix which is the transpose of the
-        cofactor matrix.
+        Exact inverse of the E matrix (see ``polynomial_inverse.invert``).
 
-        Contains code adapted from sympy.
-        Specifically:
-
-        cofactorMatrix()
-        minorEntry()
-        minorMatrix()
-        cofactor()
+        Returns the adjugate in a form for ``solve_dep`` and the common
+        denominator (the determinant of the matrix) as a sympy expression.
         """
-
-        def cofactor_matrix(mat):
-            out = Matrix(mat.rows, mat.cols, lambda i, j:
-            cofactor(mat, i, j))
-            return out
-
-        def minor_entry(mat, i, j):
-            if not 0 <= i < mat.rows or not 0 <= j < mat.cols:
-                raise ValueError(
-                    "`i` and `j` must satisfy 0 <= i < `mat.rows` " +
-                    "(%d)" % mat.rows + "and 0 <= j < `mat.cols` (%d)." % mat.cols)
-            return SymcaToolBox.det_bareis(minor_matrix(mat, i, j))
-
-        def minor_matrix(mat, i, j):
-            if not 0 <= i < mat.rows or not 0 <= j < mat.cols:
-                raise ValueError(
-                    "`i` and `j` must satisfy 0 <= i < `mat.rows` " +
-                    "(%d)" % mat.rows + "and 0 <= j < `mat.cols` (%d)." % mat.cols)
-            m = mat.as_mutable()
-            m.row_del(i)
-            m.col_del(j)
-            return m[:, :]
-
-        def cofactor(mat, i, j):
-            if (i + j) % 2 == 0:
-                return minor_entry(mat, i, j)
-            else:
-                return -1 * minor_entry(mat, i, j)
-
-        return cofactor_matrix(matrix).transpose()
+        return polynomial_inverse.invert(matrix)
 
     @staticmethod
-    def det_bareis(matrix):
+    def solve_dep(cc_i_num, scaledk0, scaledl0, num_ind_fluxes):
         """
-        Adapted from original det_bareis function in Sympy 0.7.3.
-        cancel() and expand() are removed from function to speed
-        up calculations. Maxima will be used to simplify the result
+        Calculates the dependent control matrices from the inverse of E.
 
-        Original docstring below:
-
-        Compute matrix determinant using Bareis' fraction-free
-        algorithm which is an extension of the well known Gaussian
-        elimination method. This approach is best suited for dense
-        symbolic matrices and will result in a determinant with
-        minimal number of fractions. It means that less term
-        rewriting is needed on resulting formulae.
+        Returns (cc_sol, cc_i_num): the numerators of all control
+        coefficients and those of the independent ones, as sympy matrices.
         """
-        mat = matrix
-        if not mat.is_square:
-            raise NonSquareMatrixError()
-
-        m, n = mat[:, :], mat.rows
-
-        if n == 1:
-            det = m[0, 0]
-        elif n == 2:
-            det = m[0, 0] * m[1, 1] - m[0, 1] * m[1, 0]
-        else:
-            sign = 1  # track current sign in case of column swap
-
-            for k in range(n - 1):
-                # look for a pivot in the current column
-                # and assume det == 0 if none is found
-                if m[k, k] == 0:
-                    for i in range(k + 1, n):
-                        if m[i, k] != 0:
-                            m.row_swap(i, k)
-                            sign *= -1
-                            break
-                    else:
-                        return S.Zero
-
-                # proceed with Bareis' fraction-free (FF)
-                # form of Gaussian elimination algorithm
-                for i in range(k + 1, n):
-                    for j in range(k + 1, n):
-                        d = m[k, k] * m[i, j] - m[i, k] * m[k, j]
-
-                        if k > 0:
-                            d /= m[k - 1, k - 1]
-
-                        m[i, j] = d
-
-            det = sign * m[n - 1, n - 1]
-
-        return det
-
-    @staticmethod
-    def invert(matrix, path_to):
-        """
-        Returns the numerators of the inverted martix separately from the
-        common denominator (the determinant of the matrix)
-        """
-        common_denom = SymcaToolBox.det_bareis(matrix)
-        adjugate = SymcaToolBox.adjugate_matrix(matrix)
-
-        common_denom = SymcaToolBox.maxima_factor(common_denom, path_to)
-        #adjugate     = self._maxima_factor('/home/carl/test.txt',adjugate)
-
-        cc_i_sol = adjugate, common_denom
-        return cc_i_sol
-
-    @staticmethod
-    def maxima_factor(expression, path_to):
-        """
-        This function is equivalent to the sympy.cancel()
-        function but uses maxima instead
-        """
-
-        maxima_in_file = join(path_to,'in.txt').replace('\\','\\\\')
-        maxima_out_file = join(path_to,'out.txt').replace('\\','\\\\')
-        if expression.is_Matrix:
-            expr_mat = expression[:, :]
-            # print expr_mat
-            print('Simplifying matrix with ' + str(len(expr_mat)) + ' elements')
-            for i, e in enumerate(expr_mat):
-
-                sys.stdout.write('*')
-                sys.stdout.flush()
-                if (i + 1) % 50 == 0:
-                    sys.stdout.write(' ' + str(i + 1) + '\n')
-                    sys.stdout.flush()
-                # print e
-                expr_mat[i] = SymcaToolBox.maxima_factor(e, path_to)
-            sys.stdout.write('\n')
-            sys.stdout.flush()
-            return expr_mat
-        else:
-            batch_string = (
-                'stardisp:true;stringout("'
-                + maxima_out_file + '",factor(' + str(expression) + '));')
-            # print batch_string
-            with open(maxima_in_file, 'w') as f:
-                f.write(batch_string)
-
-            config = ConfigReader.get_config()
-            if config['platform'] == 'win32':
-                maxima_command = [config['maxima_path'], '--batch=' + maxima_in_file]
-            else:
-                maxima_command = ['maxima', '--batch=' + maxima_in_file]
-
-            dn = open(devnull, 'w')
-            subprocess.call(maxima_command, stdin=dn, stdout=dn, stderr=dn)
-            simplified_expression = ''
-
-            with open(maxima_out_file) as f:
-                for line in f:
-                    if line != '\n':
-                        simplified_expression = line[:-2]
-            frac = fraction(sympify(simplified_expression))
-            # print frac[0].expand()/frac[1].expand()
-            return frac[0].expand() / frac[1].expand()
-
-    @staticmethod
-    def solve_dep(cc_i_num, scaledk0, scaledl0, num_ind_fluxes, path_to):
-        """
-        Calculates the dependent control matrices from the independent control
-        matrix CC_i_solution
-        """
-
-        j_cci_sol = cc_i_num[:num_ind_fluxes, :]
-        s_cci_sol = cc_i_num[num_ind_fluxes:, :]
-
-        j_ccd_sol = scaledk0 * j_cci_sol
-        s_ccd_sol = scaledl0 * s_cci_sol
-
-        tempmatrix = j_cci_sol
-        for matrix in [j_ccd_sol, s_cci_sol, s_ccd_sol]:
-            if len(matrix) != 0:
-                tempmatrix = tempmatrix.col_join(matrix)
-
-        cc_sol = tempmatrix
-
-        cc_sol = SymcaToolBox.maxima_factor(cc_sol, path_to)
-
-        # print len(j_cci_sol)
-        # print len(j_ccd_sol)
-        # print len(s_cci_sol)
-        # print len(s_ccd_sol)
-
-        return cc_sol
+        return polynomial_inverse.solve_dep(cc_i_num, scaledk0, scaledl0,
+                                            num_ind_fluxes)
 
     @staticmethod
     def build_cc_matrix(j, jind, sind, jdep, sdep):
@@ -581,18 +401,13 @@ class SymcaToolBox(object):
         return cc_object_list
 
     @staticmethod
-    def make_internals_dict(cc_sol, cc_names, common_denom_expr, path_to):
-        simpl_dic = {}
-        for i, each in enumerate(cc_sol):
-            expr = each / common_denom_expr
-            expr = SymcaToolBox.maxima_factor(expr, path_to)
-            num, denom = fraction(expr)
-            if denom not in simpl_dic:
-                simpl_dic[denom] = [[], []]
-            simpl_dic[denom][0].append(cc_names[i])
-            simpl_dic[denom][1].append(num)
-
-        return simpl_dic
+    def make_internals_dict(cc_sol, cc_names, common_denom_expr):
+        """
+        Groups the control coefficients by their denominator after
+        cancelling common factors (see ``polynomial_inverse``).
+        """
+        return polynomial_inverse.make_internals_dict(cc_sol, cc_names,
+                                                      common_denom_expr)
 
     @staticmethod
     def make_CC_dot_dict(cc_objects):

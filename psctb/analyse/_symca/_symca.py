@@ -375,22 +375,33 @@ class Symca(object):
         except IOError as e:
             print(e.strerror)
 
+    def _positive_denominator(self, numerators, denominator):
+        """
+        Returns (numerators, denominator), negated together if the
+        denominator evaluates negative at the current steady state.
+
+        ``numerators`` is a sympy matrix or a list of expressions.
+        """
+        value = CCBase(self.mod, 'common_denominator', denominator,
+                       self._ltxe).value
+        if value >= 0:
+            return numerators, denominator
+        if isinstance(numerators, list):
+            return [-n for n in numerators], -denominator
+        return -numerators, -denominator
+
     def do_symca(self, internal_fixed=None, auto_save_load=False):
         if internal_fixed is None:
             internal_fixed = self.internal_fixed
 
         def do_symca_internals(self):
-            CC_i_num, common_denom_expr = SMCAtools.invert(
-                self.ematrix,
-                self.path_to('temp')
-            )
+            inverse, common_denom_expr = SMCAtools.invert(self.ematrix)
 
-            cc_sol = SMCAtools.solve_dep(
-                CC_i_num,
+            cc_sol, CC_i_num = SMCAtools.solve_dep(
+                inverse,
                 self.scaled_k0,
                 self.scaled_l0,
-                self.num_ind_fluxes,
-                self.path_to('temp')
+                self.num_ind_fluxes
             )
 
             cc_sol, common_denom_expr = SMCAtools.fix_expressions(
@@ -401,15 +412,9 @@ class Symca(object):
                 self.species_dependent
             )
 
-            common_denom_object = CCBase(self.mod,
-                                     'common_denominator',
-                                     common_denom_expr,
-                                     self._ltxe)
-            if common_denom_object.value < 0:
-                common_denom_expr *= -1
-                cc_sol *= -1
-            del common_denom_object
-            
+            cc_sol, common_denom_expr = self._positive_denominator(
+                cc_sol, common_denom_expr)
+
             cc_names = SMCAtools.build_cc_matrix(
                 self.fluxes,
                 self.fluxes_independent,
@@ -429,8 +434,7 @@ class Symca(object):
             if internal_fixed:
                 simpl_dic = SMCAtools.make_internals_dict(cc_sol,
                                                           cc_names,
-                                                          common_denom_expr,
-                                                          self.path_to('temp'))
+                                                          common_denom_expr)
 
                 CC_block_counter = 0
                 for each_common_denom_expr, name_num in simpl_dic.items():
@@ -442,6 +446,9 @@ class Symca(object):
                         self.species_independent,
                         self.species_dependent
                     )
+                    name_num[1], each_common_denom_expr = \
+                        self._positive_denominator(name_num[1],
+                                                   each_common_denom_expr)
 
                     simpl_cc_objects = SMCAtools.spawn_cc_objects(self.mod,
                                                                   name_num[0],
