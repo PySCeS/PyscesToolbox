@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "model": "example_model",
+  "generated": "2026-12-14T14:10:28",
+  "backend": "maxima",
+  "maxima": "Maxima 5.50.0",
+  "sympy": "1.14.0",
+  "pysces": "1.3.0dev0",
+  "psctb": "1.1.0",
+  "git_commit": "829e5c66afb462a0904f54598decad9117ef087f",
+  "patches": [
+   "issue #9: N, K, L matrices rationalised (in memory)"
+  ],
+  "internal_fixed": true,
+  "do_symca_seconds": 1.24
+ },
+ "common_denominator": "-J_R1*ecR1_S1 + J_R2*ecR2_S1 + J_R3*ecR3_S1",
+ "numerators": {
+  "ccJR1_R1": "J_R2*ecR2_S1 + J_R3*ecR3_S1",
+  "ccJR1_R2": "-J_R2*ecR1_S1",
+  "ccJR1_R3": "-J_R3*ecR1_S1",
+  "ccJR2_R1": "J_R1*ecR2_S1",
+  "ccJR2_R2": "-J_R1*ecR1_S1 + J_R3*ecR3_S1",
+  "ccJR2_R3": "-J_R3*ecR2_S1",
+  "ccJR3_R1": "J_R1*ecR3_S1",
+  "ccJR3_R2": "-J_R2*ecR3_S1",
+  "ccJR3_R3": "-J_R1*ecR1_S1 + J_R2*ecR2_S1",
+  "ccS1_R1": "J_R1",
+  "ccS1_R2": "-J_R2",
+  "ccS1_R3": "-J_R3"
+ },
+ "values": {
+  "ccJR1_R1": 0.19320251858537288,
+  "ccJR1_R2": 0.6579413981534303,
+  "ccJR1_R3": 0.14885608326119656,
+  "ccJR2_R1": 0.22699133211455574,
+  "ccJR2_R2": 0.8148891167108037,
+  "ccJR2_R3": -0.04188044882535952,
+  "ccJR3_R1": 0.043856527959464466,
+  "ccJR3_R2": -0.035764892663287785,
+  "ccJR3_R3": 0.9919083647038233,
+  "ccS1_R1": 1.5967637725746575,
+  "ccS1_R2": -1.3021570012916373,
+  "ccS1_R3": -0.29460677128302
+ },
+ "pysces_mca": {
+  "ccJR1_R1": 0.19320251858537296,
+  "ccJR1_R2": 0.6579413981534303,
+  "ccJR1_R3": 0.14885608326119662,
+  "ccJR2_R1": 0.22699133211455585,
+  "ccJR2_R2": 0.8148891167108038,
+  "ccJR2_R3": -0.04188044882535954,
+  "ccJR3_R1": 0.04385652795946448,
+  "ccJR3_R2": -0.0357648926632878,
+  "ccJR3_R3": 0.9919083647038234,
+  "ccS1_R1": 1.5967637725746577,
+  "ccS1_R2": -1.3021570012916377,
+  "ccS1_R3": -0.29460677128302004
+ },
+ "internal_fixed_blocks": [
+  {
+   "denominator": "-J_R1*ecR1_S1 + J_R2*ecR2_S1 + J_R3*ecR3_S1",
+   "denominator_value": 33.01251186818436,
+   "numerators": {
+    "ccJR1_R1": "J_R2*ecR2_S1 + J_R3*ecR3_S1",
+    "ccJR1_R2": "-J_R2*ecR1_S1",
+    "ccJR1_R3": "-J_R3*ecR1_S1",
+    "ccJR2_R1": "J_R1*ecR2_S1",
+    "ccJR2_R2": "-J_R1*ecR1_S1 + J_R3*ecR3_S1",
+    "ccJR2_R3": "-J_R3*ecR2_S1",
+    "ccJR3_R1": "J_R1*ecR3_S1",
+    "ccJR3_R2": "-J_R2*ecR3_S1",
+    "ccJR3_R3": "-J_R1*ecR1_S1 + J_R2*ecR2_S1",
+    "ccS1_R1": "J_R1",
+    "ccS1_R2": "-J_R2",
+    "ccS1_R3": "-J_R3"
+   }
+  }
+ ]
+}
