@@ -167,14 +167,14 @@ class Symca(object):
     @property
     def kmatrix(self):
         if not self._kmatrix:
-            self._kmatrix = Matrix(self.mod.kmatrix)
+            self._kmatrix = SMCAtools.rationalise_matrix(self.mod.kmatrix)
 
         return self._kmatrix
 
     @property
     def lmatrix(self):
         if not self._lmatrix:
-            self._lmatrix = Matrix(self.mod.lmatrix)
+            self._lmatrix = SMCAtools.rationalise_matrix(self.mod.lmatrix)
 
         return self._lmatrix
 

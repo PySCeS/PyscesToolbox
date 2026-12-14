@@ -31,6 +31,19 @@ class SymcaToolBox(object):
     matrices away from the SymcaData class."""
 
     @staticmethod
+    def rationalise_matrix(matrix):
+        """
+        Returns a sympy matrix with every element of `matrix` converted to an
+        exact rational number.
+
+        PySCeS stores the N, K and L matrices as numpy float arrays. Since
+        sympy 1.13, sympy Floats no longer compare equal to the corresponding
+        Integers or Rationals (e.g. ``Float(0.0) != 0`` is True), so tests for
+        structural zeros on float matrices silently fail (see issue #9).
+        """
+        return Matrix(matrix).applyfunc(lambda e: nsimplify(e, rational=True))
+
+    @staticmethod
     def get_nmatrix(mod):
         """
         Returns a sympy matrix made from the N matrix in a Pysces model where
@@ -44,8 +57,8 @@ class SymcaToolBox(object):
         nmatrix_cols = nmatrix[:, mod.kmatrix_row]
         # swap rows around to same oder as lmatrix, store in a new matrix
         nmatrix_cols_rows = nmatrix_cols[mod.lmatrix_row, :]
-        # create Sympy symbolic matrix from the numpy ndarray
-        nmat = Matrix(nmatrix_cols_rows)
+        # create exact (rational) Sympy matrix from the numpy ndarray
+        nmat = SymcaToolBox.rationalise_matrix(nmatrix_cols_rows)
         return nmat
 
     @staticmethod
