@@ -13,7 +13,7 @@ except:
 here = path.abspath(path.dirname(__file__))
 
 # Get the long description from the relevant file
-with open(path.join(here, 'README.rst')) as f:
+with open(path.join(here, 'README.md')) as f:
     long_description = f.read()
 
 with open(path.join(here, 'requirements.txt')) as f:
@@ -37,6 +37,7 @@ setup(
     author_email='exe0cdc@gmail.com, j.m.rohwer@gmail.com',
     description='A set of metabolic model analysis tools for PySCeS.',
     long_description=long_description,
+    long_description_content_type='text/markdown',
     install_requires=requirements,
     package_data={'d3networkx_psctb': ['widget.js'],
                   'psctb': ['docs/*']},
