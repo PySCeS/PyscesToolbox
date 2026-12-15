@@ -18,6 +18,10 @@ Models are read from ``../models``; one ``<MODEL>.json`` is written next to this
 ``branched6`` did not finish within the 25 minutes given here. Its reference was converted
 from an earlier benchmark run of the same pipeline without a time limit; see
 ``convert_benchmark_reference.py``.
+
+``moiety2``, ``moiety6`` and ``moiety8`` were later regenerated with the SymPy-only pipeline
+by ``generate_reference.py`` (polynomial expressions, checked as algebraically equal to the
+maxima output); the maxima versions remain in the git history.
 """
 
 import contextlib
