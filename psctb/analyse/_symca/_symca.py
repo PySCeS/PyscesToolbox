@@ -14,7 +14,6 @@ from ...modeltools import make_path, get_file_path
 from ...latextools import LatexExpr
 from .symca_toolbox import SymcaToolBox as SMCAtools
 from numpy import savetxt, array
-from ...utils import ConfigReader
 import warnings
 
 
@@ -41,7 +40,6 @@ class Symca(object):
 
     def __init__(self, mod, auto_load=False, internal_fixed=False, ignore_steady_state=False, keep_zero_elasticities=True):
         super(Symca, self).__init__()
-        ConfigReader.get_config()
 
         self._ignore_steady_state = ignore_steady_state
         self._keep_zero_ecs = keep_zero_elasticities
@@ -256,10 +254,6 @@ class Symca(object):
             )
 
         return self._ematrix
-
-    def path_to(self, path):
-        full_path = make_path(self.mod, self._analysis_method, [path])
-        return full_path
 
     def save_session(self, file_name=None):
         file_name = get_file_path(working_dir=self._working_dir,

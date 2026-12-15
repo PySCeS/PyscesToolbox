@@ -9,23 +9,21 @@ of each operating system prior to installation of PySCeSToolbox, and relatively
 limited knowledge of Python. If further assistance is required, please contact 
 the developers.
 
-Below follow abbreviated requirements, installation instructions for 
-``conda`` and ``pip``, as well as operating 
-system-specific instructions for setting up Maxima. 
+Below follow abbreviated requirements and installation instructions for 
+``conda`` and ``pip``.
 
 Abbreviated requirements
 ------------------------
 
 PySCeSToolbox has a number of requirements that must be met before
-installation can take place. Fortunately most requirements, save for a few
-exceptions (as discussed in the operating system-specific sections), will be
+installation can take place. Fortunately the Python requirements will be
 taken care of automatically during installation. An abbreviated list of
 requirements follows:
 
 - A Python 3.x installation (Python 3.6 or higher is recommended)
 - The full SciPy Stack (see http://scipy.org/install.html).
 - PySCeS (see http://pysces.sourceforge.net)
-- Maxima (see http://maxima.sourceforge.net)
+- SymPy 1.13 or later
 - Jupyter Notebook (jupyter-core version in the 4.x.x series)
 
 
@@ -64,8 +62,7 @@ Then install PyscesToolbox:
 
 Be sure to specify the *pysces* and *sbmlteam* channels in the command line 
 as above, otherwise some of the packages won't be found. The required Python 
-dependencies will be installed automatically. For Maxima,
-refer to the operating system-specific instructions below.
+dependencies will be installed automatically.
 
 .. _enabling_widgets:
 
@@ -185,67 +182,9 @@ into your virtual environment using ``pip``.
     (pysces) $ pip install pyscestoolbox
 
 As for the ``conda``-based install, the required Python dependencies will be
-installed automatically. For Maxima,
-refer to the operating system-specific instructions below.
+installed automatically.
 
 Enabling widgets
 ~~~~~~~~~~~~~~~~
 
 Refer to the :ref:`Anaconda-based install <enabling_widgets>`.
-
-Maxima
--------
-
-Maxima is necessary for generating control coefficient expressions using SymCA.
-Below we provide operating-specific instructions for setting up Maxima.
-
-Windows
-~~~~~~~
-
-The latest version of Maxima can be downloaded and installed from the Windows
-download page at http://maxima.sourceforge.net/download.html.
-
-Windows might also require the path to ``maxima.bat`` to be defined in the
-``psctb_config.ini`` file, found at ``%USERPROFILE%\Pysces\psctb_config.ini``
-by default, or in ``C:\Pysces`` for older PySCeS versions.
-
-.. note:: As of PySCeS version 0.9.8 the default location of configuration and 
-    model files moved from ``C:\Pysces`` to ``%USERPROFILE%\Pysces``, i.e. 
-    typically ``C:\Users\<username>\Pysces``, to bring the Windows installation 
-    more in line with the macOS and Linux installations. Refer to the 
-    `PySCeS 0.9.8 release notes 
-    <https://github.com/PySCeS/pysces/releases/tag/0.9.8>`_ 
-    for more information.
-    
-The default path included in ``psctb_config.ini`` is set as 
-``C:\maxima?\bin\maxima.bat``, where the question marks are 
-wildcards (since the specific path will depend on the version of Maxima). If 
-Maxima has been installed to a user specified directory, the correct path to the
-``maxima.bat`` file must be specified here.
-
-macOS (Mac OS X)
-~~~~~~~~~~~~~~~~
-
-The latest version of Maxima can be downloaded and installed from the MacOS
-download page at http://maxima.sourceforge.net/download.html. We
-recommend the VTK version of Maxima.
-
-After downloading and installing the Maxima dmg, the following lines must be
-added to your ``.bash_profile`` or ``.zshrc`` file (depending on which shell 
-you use):
-
-.. code:: bash
-
-    export M_PREFIX=/Applications/Maxima.app/Contents/Resources/opt
-    export PYTHONPATH=${M_PREFIX}/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages/:$PYTHONPATH
-    export MANPATH=${M_PREFIX}/share/man:$MANPATH
-    export PATH=${M_PREFIX}/bin:$PATH
-    alias maxima=rmaxima
-
-Linux
-~~~~~
-
-Maxima can be installed from your repositories, if available, otherwise the
-latest packages can be downloaded from the Linux link at
-http://maxima.sourceforge.net/download.html.
-

@@ -4,13 +4,16 @@
 
 from configparser import ConfigParser
 from sys import platform, stdout
-from os import path, sep, listdir, access, X_OK, environ, pathsep
+from os import path
 # from pkg_resources import resource_stream, resource_filename
 from pysces import output_dir
 from warnings import warn
 
-_DEFAULT_CONFIG = {'Settings': {
-    'maxima_path': 'C:\\maxima?\\bin\\maxima.bat'}}
+_DEFAULT_CONFIG = {'Settings': {}}
+
+# Settings of former versions that are no longer used; they are dropped silently when an
+# old configuration file is read.
+_OBSOLETE_SETTINGS = ('maxima_path',)
 
 _DEFAULT_CONF_NAME = 'default_config.ini'
 _USER_CONF_PATH = path.join(output_dir, 'psctb_config.ini')
@@ -55,33 +58,8 @@ class ConfigReader:
             ConfigChecker.warn_user(e, solution)
 
         cls._config = cls._compose_config(default_conf, user_conf)
-
-        try:
-            if platform == 'win32':
-                maxima_path_list = PathFinder.find_path_to(
-                    cls._config['maxima_path'])
-                if not len(maxima_path_list) > 0:
-                    raise IOError(2,
-                                  'No valid path to specified file',
-                                  cls._config['maxima_path'])
-
-                maxima_path = sorted(maxima_path_list)[-1]
-                cls._config['maxima_path'] = maxima_path
-            else:
-                maxima_path = PathFinder.which('maxima')
-                if not maxima_path:
-                    raise IOError(2,
-                                  'Maxima not installed',
-                                  'command not found')
-                cls._config['maxima_path'] = 'maxima'
-        except IOError as e:
-            solution = ('Please check that configuration file specifies '
-                        'the correct path for Maxima and '
-                        'that Maxima is installed correctly before '
-                        'attempting to generate new results with SymCA '
-                        '(see documentation for details).')
-            ConfigChecker.warn_user(e, solution)
-            cls._config['maxima_path'] = None
+        for setting in _OBSOLETE_SETTINGS:
+            cls._config.pop(setting, None)
 
         cls._config['platform'] = platform
         cls._config['stdout'] = stdout
@@ -92,7 +70,7 @@ class ConfigReader:
         if type(file_or_path) is str:
             conf.read(file_or_path)
         else:
-            conf.readfp(file_or_path)
+            conf.read_file(file_or_path)
         return conf
 
     @staticmethod
@@ -134,18 +112,18 @@ class ConfigChecker:
 
     @staticmethod
     def _get_exception_name(exception):
-        class_name = str(exception.__class__)
-        return class_name[:-2].split('.')[-1]
+        return type(exception).__name__
 
     @staticmethod
     def warn_user(exception, solution):
         warning_string = ('\n\n'
                           'The following error was encountered:\n"{message}"'
                           '\n\n{solution}')
-        if type(exception) is IOError:
-            exception.message = exception.strerror + ':\n' + exception.filename
-        message = ConfigChecker._get_exception_name(exception) + \
-            ' - ' + exception.message
+        if isinstance(exception, OSError) and exception.strerror:
+            details = f'{exception.strerror}:\n{exception.filename}'
+        else:
+            details = str(exception)
+        message = ConfigChecker._get_exception_name(exception) + ' - ' + details
         warn(warning_string.format(**locals()))
 
 
@@ -167,63 +145,3 @@ class MissingSetting(Exception):
 
 class MissingSection(Exception):
     pass
-
-
-class PathFinder:
-    @staticmethod
-    def find_path_to(wildcard_path):
-        path_parts = wildcard_path.split(sep)
-        if platform == 'win32':
-            new_paths = [path_parts.pop(0) + sep]
-        else:
-            new_paths = [sep]
-
-        for i, path_part in enumerate(path_parts):
-            if '?' in path_part:
-                path_part = path_part[:-1]
-                new_new_paths = []
-                for each_base in new_paths:
-                    possible_matches = PathFinder.find_match(each_base,
-                                                             path_part)
-                    if len(possible_matches) > 0:
-                        for match in possible_matches:
-                            new_new_paths.append(path.join(each_base, match))
-                new_paths = new_new_paths
-            else:
-                new_new_paths = []
-                for each_path in new_paths:
-                    new_path = path.join(each_path, path_part)
-                    if path.exists(new_path):
-                        new_new_paths.append(new_path)
-                new_paths = new_new_paths
-        return new_paths
-
-    @staticmethod
-    def find_match(base_dir, to_match):
-        matches = []
-        try:
-            dirs_in_basedir = listdir(base_dir)
-        except OSError:
-            dirs_in_basedir = []
-        for directory in dirs_in_basedir:
-            if to_match in directory:
-                matches.append(directory)
-        return matches
-
-    @staticmethod
-    def which(program):
-        def is_exe(fpath):
-            return path.isfile(fpath) and access(fpath, X_OK)
-
-        fpath, fname = path.split(program)
-        if fpath:
-            if is_exe(program):
-                return program
-        else:
-            for epath in environ["PATH"].split(pathsep):
-                epath = epath.strip('"')
-                exe_file = path.join(epath, program)
-                if is_exe(exe_file):
-                    return exe_file
-
-        return None

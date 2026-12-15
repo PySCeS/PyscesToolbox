@@ -40,13 +40,12 @@ requirements see the documentation at
 - A Python 3.x installation (versions 3.6-3.8 recommended)
 - The full SciPy stack (see [http://scipy.org/install.html](http://scipy.org/install.html))
 - PySCeS (see [http://pysces.sourceforge.net/download.html](http://pysces.sourceforge.net/download.html))
-- Maxima (see [http://maxima.sourceforge.net/download.html](http://maxima.sourceforge.net/download.html))
+- SymPy 1.13 or later
 - Jupyter Notebook (jupyter-core version in the 4.x.x series)
 
-> **Notes:**    
+> **Note:**    
 > Required packages should automatically download and install when using the 
-> commands specified under [Installation](#installation) below.    
-> Maxima is only a requirement for SymCA.
+> commands specified under [Installation](#installation) below.
 
 ## Installation
 
@@ -125,6 +124,12 @@ instructions are included within the notebook and on this page.
 Because this project is undergoing development, future changes might break 
 older scripts. These types of changes will be kept to a minimum and will be 
 documented here.
+
+#### Changes on 2026-12-15: SymCA no longer requires Maxima
+SymCA now inverts the elasticity matrix and simplifies the control coefficient 
+expressions with SymPy alone, so Maxima is no longer needed. The `maxima_path` 
+setting in `psctb_config.ini` is ignored and can be removed. Scripts need no 
+changes.
 
 #### Changes on 2017-02-09: Full cross compatibility
 On 2017-02-09 Symca support via Maxima has been added to PySCeSToolbox on 

@@ -1,6 +1,6 @@
 ipython>=4.0.0
 numpy
-sympy
+sympy>=1.13
 pysces
 matplotlib
 numpydoc

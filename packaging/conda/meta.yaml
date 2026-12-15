@@ -28,7 +28,7 @@ requirements:
     - pip
     - pysces
     - python >=3.5
-    - sympy
+    - sympy >=1.13
     - widgetsnbextension
   run:
     - ipython >=4.0.0
@@ -41,7 +41,7 @@ requirements:
     - pandas
     - pysces
     - python >=3.5
-    - sympy
+    - sympy >=1.13
     - widgetsnbextension
 
 test:
