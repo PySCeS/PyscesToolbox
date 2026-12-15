@@ -399,11 +399,7 @@ class Symca(object):
             )
 
             cc_sol, common_denom_expr = SMCAtools.fix_expressions(
-                cc_sol,
-                common_denom_expr,
-                self.lmatrix,
-                self.species_independent,
-                self.species_dependent
+                cc_sol, common_denom_expr
             )
 
             cc_sol, common_denom_expr = self._positive_denominator(
@@ -431,15 +427,9 @@ class Symca(object):
                                                           common_denom_expr)
 
                 CC_block_counter = 0
+                # cc_sol and common_denom_expr are polynomial (fix_expressions), so
+                # the blocks are too and need no further fixing
                 for each_common_denom_expr, name_num in simpl_dic.items():
-                    name_num[1], \
-                        each_common_denom_expr = SMCAtools.fix_expressions(
-                        name_num[1],
-                        each_common_denom_expr,
-                        self.lmatrix,
-                        self.species_independent,
-                        self.species_dependent
-                    )
                     name_num[1], each_common_denom_expr = \
                         self._positive_denominator(name_num[1],
                                                    each_common_denom_expr)

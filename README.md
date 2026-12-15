@@ -129,7 +129,10 @@ documented here.
 SymCA now inverts the elasticity matrix and simplifies the control coefficient 
 expressions with SymPy alone, so Maxima is no longer needed. The `maxima_path` 
 setting in `psctb_config.ini` is ignored and can be removed. Scripts need no 
-changes.
+changes. For models with moiety conservation, the control coefficient 
+expressions are now polynomial: moiety species appear as factors in the terms 
+(e.g. `ADP*ecR1_ATP`) instead of in denominators (e.g. `ecR1_ATP/ATP`). The 
+values are unchanged.
 
 #### Changes on 2017-02-09: Full cross compatibility
 On 2017-02-09 Symca support via Maxima has been added to PySCeSToolbox on 

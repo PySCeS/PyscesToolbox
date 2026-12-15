@@ -4,7 +4,7 @@ from __future__ import unicode_literals
 
 #from re import sub
 from pysces import ModelMap
-from sympy import Symbol, sympify, nsimplify, fraction
+from sympy import sympify, nsimplify, fraction
 from sympy.matrices import Matrix, diag
 from .ccobjects import CCBase, CCoef
 from . import polynomial_inverse
@@ -300,85 +300,28 @@ class SymcaToolBox(object):
         return cc
 
     @staticmethod
-    def get_fix_denom(lmatrix, species_independent, species_dependent):
-        num_inds = len(species_independent)
-        num_deps = len(species_dependent)
-        if num_deps == 0:
-            return sympify('1')
-        else:
-            dependent_ls = lmatrix[num_inds:, :]
-            denom = sympify('1')
-            for row in range(dependent_ls.rows):
-                for each in dependent_ls[row, :] * species_independent * -1:
-                    symbol_atoms = each.atoms(Symbol)
-                    for symbol_atom in symbol_atoms:
-                        if symbol_atom not in denom.atoms(Symbol):
-                            denom = denom * symbol_atom
-                            #denom = denom * each.atoms(Symbol).pop()
-                denom = denom * species_dependent[row]
-            return denom.nsimplify()
+    def fix_expressions(cc_num, common_denom_expr):
+        """Clear the denominator of the common denominator from all expressions.
 
-    def get_fix_denom_jannie(lmatrix, species_independent, species_dependent):
-        num_inds = len(species_independent)
-        num_deps = len(species_dependent)
-        if num_deps == 0:
-            return sympify('1')
-        else:
-            dependent_ls = lmatrix[num_inds:, :]
-            denom = sympify('1')
-            for row in range(dependent_ls.rows):
-                den_new = sympify('1')
-                for each in dependent_ls[row, :] * species_independent * -1:
-                    symbol_atoms = each.atoms(Symbol)
-                    for symbol_atom in symbol_atoms:
-                        if den_new == 1:
-                            den_new = den_new * symbol_atom
-                        else:
-                            den_new = den_new + symbol_atom
-                            #denom = denom * each.atoms(Symbol).pop()
-                if den_new == 1:
-                    den_new = den_new * species_dependent[row]
-                else:
-                    den_new = den_new + species_dependent[row]
-                denom = denom * den_new
-            return denom.nsimplify()
+        After ``solve_dep`` the only symbols left in any denominator are the dependent
+        species (models with moieties). The denominator of the common denominator is
+        their product (times numbers), so multiplying the numerators and the common
+        denominator by it makes all of them polynomial, for any number of moieties.
+        The control coefficients (numerator / common denominator) do not change.
 
-    @staticmethod
-    def fix_expressions(cc_num, common_denom_expr, lmatrix,
-                        species_independent, species_dependent):
-
-        fix_denom = SymcaToolBox.get_fix_denom(
-            lmatrix,
-            species_independent,
-            species_dependent
-        )
-        fix = False
+        Moiety species therefore appear as factors in the terms, e.g.
+        ``S1*ecR2_S2*ecR3_S3``. Before 2026-12 the result was divided again by a
+        product of moiety species, which gave terms like ``ecR2_S2/S2``, but put
+        species back into the denominators.
+        """
         cd_num, cd_denom = fraction(common_denom_expr)
-        ret2 = cd_num
-
-
         if type(cc_num) is list:
             new_cc_num = cc_num[:]
         else:
             new_cc_num = cc_num[:, :]
-
         for i, each in enumerate(new_cc_num):
-             new_cc_num[i] = ((each * cd_denom)).expand()
-
-        for each in new_cc_num:
-            for symb in fix_denom.atoms(Symbol):
-                if symb in each.atoms(Symbol):
-                    fix = True
-                    break
-            if fix: break
-
-        if fix:
-            for i, each in enumerate(new_cc_num):
-                new_cc_num[i] = (each / fix_denom).expand()
-
-            ret2 = (cd_num / fix_denom).expand()
-
-        return new_cc_num, ret2
+            new_cc_num[i] = (each * cd_denom).expand()
+        return new_cc_num, cd_num.expand()
 
     @staticmethod
     def spawn_cc_objects(mod, cc_names, cc_sol, common_denom_exp, ltxe):
