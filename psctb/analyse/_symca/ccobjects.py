@@ -20,6 +20,10 @@ def cctype(obj):
     return 'ccobjects' in str(type(obj))
 
 
+def _symbol_names(expression):
+    return [str(symbol) for symbol in expression.atoms(Symbol)]
+
+
 @silence_print
 def get_state(mod, do_state=False):
     if do_state:
@@ -44,6 +48,7 @@ class CCBase(object):
         self._analysis_method = 'symca'
 
         self._str_expression_ = None
+        self._symbols = None
         self._value = None
         self._latex_expression = None
 
@@ -54,6 +59,12 @@ class CCBase(object):
                 self.expression
             )
         return self._latex_expression
+
+    def _subsdict(self):
+        """Current model values of the symbols in the expression."""
+        if self._symbols is None:
+            self._symbols = _symbol_names(self.expression)
+        return {name: getattr(self.mod, name) for name in self._symbols}
 
     @property
     def latex_name(self):
@@ -79,12 +90,7 @@ class CCBase(object):
 
     def _calc_value(self):
         """Calculates the value of the expression"""
-        keys = self.expression.atoms(Symbol)
-        subsdict = {}
-        for key in keys:
-            str_key = str(key)
-            subsdict[str_key] = getattr(self.mod, str_key)
-        self._value = get_value(self._str_expression, subsdict)
+        self._value = get_value(self._str_expression, self._subsdict())
 
     def __repr__(self):
         return self.expression.__repr__()
@@ -181,9 +187,12 @@ class CCoef(CCBase):
             state_valid = do_safe_state(
                 self.mod, parameter, parvalue, type='mca')
             cc_abs_value = 0
+            if state_valid:
+                # common denominator evaluated once per scan point
+                cp_values = self._pattern_values()
             for i, cp in enumerate(self.control_patterns.values()):
                 if state_valid:
-                    cp_abs = abs(cp.value)
+                    cp_abs = abs(cp_values[i])
                     scan_res[i + 1].append(cp_abs)
                     cc_abs_value += cp_abs
                 else:
@@ -208,9 +217,12 @@ class CCoef(CCBase):
                                         parvalue,
                                         type='mca')
             cc_value = 0
+            if state_valid:
+                # common denominator evaluated once per scan point
+                cp_values = self._pattern_values()
             for i, cp in enumerate(self.control_patterns.values()):
                 if state_valid:
-                    cp_value = cp.value
+                    cp_value = cp_values[i]
                     scan_res[i + 1].append(cp_value)
                     cc_value += cp_value
                 else:
@@ -369,35 +381,23 @@ class CCoef(CCBase):
 
         return data
 
+    def _pattern_values(self):
+        """Values of the control patterns, with the common denominator evaluated once."""
+        denominator_value = self.denominator_object.value
+        patterns = list(self.control_patterns.values())
+        for pattern in patterns:
+            pattern._calc_value(denominator_value=denominator_value)
+        return [pattern._value for pattern in patterns]
+
     def _calc_abs_value(self):
         """Calculates the absolute numeric value of the control coefficient from the
            values of its control patterns."""
-        keys = self.expression.atoms(Symbol)
-        subsdict = {}
-        if len(keys) == 0:
-            subsdict = None
-        for key in keys:
-            str_key = str(key)
-            subsdict[str_key] = getattr(self.mod, str_key)
-        for pattern in list(self.control_patterns.values()):
-            pattern._calc_value(subsdict)
-        self._abs_value = sum(
-            [abs(pattern._value) for pattern in list(self.control_patterns.values())])
+        self._abs_value = sum([abs(value) for value in self._pattern_values()])
 
     def _calc_value(self):
         """Calculates the numeric value of the control coefficient from the
            values of its control patterns."""
-        keys = self.expression.atoms(Symbol)
-        subsdict = {}
-        if len(keys) == 0:
-            subsdict = None
-        for key in keys:
-            str_key = str(key)
-            subsdict[str_key] = getattr(self.mod, str_key)
-        for pattern in list(self.control_patterns.values()):
-            pattern._calc_value(subsdict)
-        self._value = sum(
-            [pattern._value for pattern in list(self.control_patterns.values())])
+        self._value = sum(self._pattern_values())
 
     def _set_control_patterns(self):
         """Divides control coefficient into control patterns and saves
@@ -475,16 +475,27 @@ class CPattern(CCBase):
         self._latex_expression = None
         self._latex_name = None
         self._percentage = None
+        self._str_numerator = None
+        self._numerator_symbols = None
 
-    def _calc_value(self, subsdict=None):
-        """Calculates the value of the expression"""
+    def _calc_value(self, subsdict=None, denominator_value=None):
+        """Calculates the value of the pattern: numerator / common denominator.
+
+        The two are evaluated separately. The common denominator can be long and is
+        shared by all patterns of a block; its string is cached on its own object, so it
+        is not printed again as part of every pattern's expression. ``subsdict``
+        (model values of the numerator symbols) and ``denominator_value`` are looked up
+        when not given.
+        """
         if subsdict is None:
-            keys = self.expression.atoms(Symbol)
-            subsdict = {}
-            for key in keys:
-                str_key = str(key)
-                subsdict[str_key] = getattr(self.mod, str_key)
-        self._value = get_value(self._str_expression, subsdict)
+            if self._numerator_symbols is None:
+                self._numerator_symbols = _symbol_names(self.numerator)
+            subsdict = {name: getattr(self.mod, name) for name in self._numerator_symbols}
+        if denominator_value is None:
+            denominator_value = self.denominator_object.value
+        if self._str_numerator is None:
+            self._str_numerator = str(self.numerator)
+        self._value = get_value(self._str_numerator, subsdict) / denominator_value
 
     @property
     def latex_numerator(self):
