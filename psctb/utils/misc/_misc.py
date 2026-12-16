@@ -8,7 +8,7 @@ from os import path, devnull
 
 from numpy.ma import log10
 from numpy import array, errstate, nanmin, nanmax, nonzero, float64,\
-    bool_, bytes_, ones
+    bool_, bytes_, ones, asarray, linspace
 from pysces.PyscesModel import PysMod
 from pysces import ModelMap
 from IPython.display import HTML
@@ -328,12 +328,19 @@ def is_linear(scan_range):
     bool
         A boolean indicating if `scan_range` is a linear sequence of
         numbers.
-    """
 
-    if scan_range[1] - scan_range[0] == scan_range[-1] - scan_range[-2]:
-        return True
-    else:
-        return False
+    Notes
+    -----
+    The numbers are compared with the evenly spaced sequence between the
+    same end points, within a tolerance relative to their magnitude, so
+    that rounding errors (e.g. in ``numpy.linspace``) do not make a linear
+    range look logarithmic. Before 2026-12 the first and last steps were
+    compared for exact equality, which classified about half of all
+    ``numpy.linspace`` ranges, e.g. ``linspace(1, 6, 12)``, as log ranges.
+    """
+    values = asarray(scan_range, dtype=float)
+    line = linspace(values[0], values[-1], len(values))
+    return bool(abs(values - line).max() <= 1e-9 * abs(values).max())
 
 
 def scanner_range_setup(scan_range):
