@@ -17,7 +17,7 @@ from numpy import savetxt, array
 import warnings
 
 
-all = ['Symca']
+__all__ = ['Symca']
 
 class Symca(object):
     """

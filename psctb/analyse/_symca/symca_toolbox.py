@@ -17,7 +17,7 @@ from ...utils.misc import ec_list, prod_ec_list, mod_ec_list, \
 ## better yet, almost everything can be part of symca. Finally everything can
 ## be in a single file.
 
-all = ['SymcaToolBox']
+__all__ = ['SymcaToolBox']
 
 
 class SymcaToolBox(object):
@@ -319,8 +319,7 @@ class SymcaToolBox(object):
             new_cc_num = cc_num[:]
         else:
             new_cc_num = cc_num[:, :]
-        # (``all`` is shadowed in this module, hence ``not any``)
-        if cd_denom == 1 and not any(fraction(each)[1] != 1 for each in new_cc_num):
+        if cd_denom == 1 and all(fraction(each)[1] == 1 for each in new_cc_num):
             # nothing to clear (no moieties); the expressions from ``solve_dep`` are
             # already expanded
             return new_cc_num, cd_num
