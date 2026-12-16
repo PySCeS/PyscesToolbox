@@ -1,0 +1,5 @@
+WARNING: Couldn't create 'pysces._pysmoiety2_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety2_parsetab.py'
+WARNING: Couldn't create 'pysces._pysmoiety6_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety6_parsetab.py'
+WARNING: Couldn't create 'pysces._pysmoiety8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety8_parsetab.py'
+WARNING: Couldn't create 'pysces._pysbranchcycle_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranchcycle_parsetab.py'
+WARNING: Couldn't create 'pysces._pysJoesModel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysJoesModel_parsetab.py'

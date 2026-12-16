@@ -1,0 +1,7 @@
+WARNING: Couldn't create 'pysces._pysexamplemodel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysexamplemodel_parsetab.py'
+[     0.13 s] stage row_clear: 0.002 s (cumulative 0.002 s)
+[     0.13 s] stage invert_P: 0.001 s (cumulative 0.001 s)
+[     0.13 s] stage map_back: 0.006 s (cumulative 0.006 s)
+[     0.14 s] simplify #1 matrix (4, 3) ops_in=45: 0.008 s (simplify total 0.0 s)
+[     0.15 s] internals_f1: factored D into 1 factors in 0.001 s (degrees [2])
+[     0.16 s] stage internals_f1: 0.016 s (cumulative 0.016 s)

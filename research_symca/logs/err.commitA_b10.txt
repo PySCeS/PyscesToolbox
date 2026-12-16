@@ -1,0 +1,27 @@
+[17:15:44] reduction: 7 numerators into the ring in 0.0 s; common denominator 9 terms, degree 3, 4 symbols
+[17:15:44] common denominator factored: 2 factors, 0.0 s
+[17:15:44] reduction: 4 of 7 numerators divided by a factor, 0.0 s
+[17:15:44] reduction: 3 numerators into the ring in 0.0 s; common denominator 3 terms, degree 2, 3 symbols
+[17:15:44] common denominator irreducible (line test, 0.00 s)
+[17:15:44] reduction: 1 of 3 numerators divided by a factor, 0.0 s
+[17:15:44] reduction: 2 numerators into the ring in 0.0 s; common denominator 3 terms, degree 2, 3 symbols
+[17:15:44] common denominator irreducible (line test, 0.00 s)
+[17:15:44] reduction: 1 of 2 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysbranched10_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched10_parsetab.py'
+[17:15:45] E matrix rows cleared: 0.0 s
+[17:15:50] adjugate and determinant of the 19x19 matrix: 65828 minors, 5.1 s
+[17:15:52] adj(E) and det(E) from adj(P): determinant 12544 terms, 51 symbols, 2.5 s
+[17:15:54] dependent control coefficients: 10 rows, 2.0 s
+[17:17:09] control coefficient numerators to sympy: 1044776 terms, 74.2 s
+[17:23:11] reduction: 551 numerators into the ring in 43.0 s; common denominator 12544 terms, degree 19, 51 symbols
+[17:23:11] common denominator irreducible (line test, 0.30 s)
+[17:23:14] reduction: 0 of 551 numerators divided by a factor, 2.6 s
+WARNING: Couldn't create 'pysces._pysmoiety14_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety14_parsetab.py'
+[17:24:33] E matrix rows cleared: 0.0 s
+[17:24:33] adjugate and determinant of the 15x15 matrix: 1618 minors, 0.0 s
+[17:24:33] adj(E) and det(E) from adj(P): determinant 56 terms, 60 symbols, 0.0 s
+[17:24:33] dependent control coefficients: 15 rows, 0.0 s
+[17:24:33] control coefficient numerators to sympy: 6356 terms, 0.3 s
+[17:24:35] reduction: 450 numerators into the ring in 0.2 s; common denominator 56 terms, degree 16, 60 symbols
+[17:24:35] common denominator irreducible (line test, 0.01 s)
+[17:24:35] reduction: 0 of 450 numerators divided by a factor, 0.5 s

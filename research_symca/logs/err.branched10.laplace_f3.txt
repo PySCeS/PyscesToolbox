@@ -1,0 +1,6 @@
+WARNING: Couldn't create 'pysces._pysbranched10_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched10_parsetab.py'
+[     0.39 s] stage row_clear: 0.021 s (cumulative 0.021 s)
+[     6.29 s] stage invert_P: 5.893 s (cumulative 5.893 s)
+[    12.03 s] stage map_back: 5.747 s (cumulative 5.747 s)
+[    14.34 s] stage solve_ring: 2.275 s (cumulative 2.275 s)
+[   335.04 s] stage to_sympy: 320.699 s (cumulative 320.699 s)

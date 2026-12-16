@@ -1,0 +1,7 @@
+WARNING: Couldn't create 'pysces._pyschain8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain8_parsetab.py'
+[     0.18 s] stage row_clear: 0.003 s (cumulative 0.003 s)
+[     0.20 s] stage invert_P: 0.015 s (cumulative 0.015 s)
+[     0.34 s] stage map_back: 0.149 s (cumulative 0.149 s)
+[     0.50 s] simplify #1 matrix (15, 8) ops_in=1679: 0.114 s (simplify total 0.1 s)
+[     0.65 s] internals_f1: factored D into 1 factors in 0.046 s (degrees [7])
+[     1.21 s] stage internals_f1: 0.684 s (cumulative 0.684 s)

@@ -1,0 +1,15 @@
+WARNING: Couldn't create 'pysces._pysJoesModel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysJoesModel_parsetab.py'
+[     0.12 s] stage invert: 0.005 s (cumulative 0.005 s)
+[     0.13 s] stage solve_dep: 0.008 s (cumulative 0.008 s)
+[     0.13 s] stage fix_expressions: 0.002 s (cumulative 0.002 s)
+[     0.14 s] internals: start, 40 numerators (peak 293 MB)
+[     0.15 s] internals: D in ring: 8 terms, degree 4, 11 gens, 0.0 s (peak 293 MB)
+[     0.15 s] internals: 40/40 numerators in ring, 0.0 s (peak 293 MB)
+[     0.15 s] internals: factoring D
+[     0.15 s] internals: factored D into 1 factors in 0.0 s (degrees [4], peak 293 MB)
+[     0.16 s] internals: 40/40 reduced, 0.0 s (peak 293 MB)
+[     0.16 s] stage internals: 0.012 s (cumulative 0.012 s)
+[     0.16 s] stage fix_expressions: 0.000 s (cumulative 0.002 s)
+[     0.16 s] do_symca done in 0.1 s (peak 293 MB); saving expressions
+[     0.17 s] expressions saved to JoesModel.module.res in 0.0 s; numeric check
+[     0.17 s] numeric check done in 0.0 s: 0 bad

@@ -1,0 +1,7 @@
+WARNING: Couldn't create 'pysces._pyslin5hill_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin5hill_parsetab.py'
+[     0.15 s] stage row_clear: 0.002 s (cumulative 0.002 s)
+[     0.15 s] stage invert_P: 0.004 s (cumulative 0.004 s)
+[     0.19 s] stage map_back: 0.034 s (cumulative 0.034 s)
+[     0.22 s] simplify #1 matrix (9, 5) ops_in=269: 0.022 s (simplify total 0.0 s)
+[     0.25 s] internals_f1: factored D into 1 factors in 0.006 s (degrees [4])
+[     0.35 s] stage internals_f1: 0.117 s (cumulative 0.117 s)

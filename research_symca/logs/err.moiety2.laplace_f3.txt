@@ -1,0 +1,8 @@
+WARNING: Couldn't create 'pysces._pysmoiety2_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety2_parsetab.py'
+[     0.19 s] stage row_clear: 0.012 s (cumulative 0.012 s)
+[     0.19 s] stage invert_P: 0.005 s (cumulative 0.005 s)
+[     0.20 s] stage map_back: 0.007 s (cumulative 0.007 s)
+[     0.20 s] stage solve_ring: 0.001 s (cumulative 0.001 s)
+[     0.27 s] stage to_sympy: 0.063 s (cumulative 0.063 s)
+[     0.48 s] internals_f1: non-polynomial input, falling back to canon
+[     2.14 s] stage internals_f1: 1.682 s (cumulative 1.682 s)

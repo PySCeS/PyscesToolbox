@@ -1,0 +1,8 @@
+[16:50:49] == branched10
+WARNING: Couldn't create 'pysces._pysbranched10_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched10_parsetab.py'
+[16:57:32] fix_expressions 102.19 s
+[16:58:51] to_expr totals so far {'n': 552, 'as_expr_s': 74.0, 'expand_s': 217.75, 'terms': 1057320}
+[16:59:36] from_expr 40.96 s, D {'terms': 12544, 'gens': 51}, irreducible True
+[16:59:36] den as_expr 0.78 s, expand 0.015 s, == input: True/True
+[17:02:00] numerators as_expr 65.62 s, expand 77.06 s, equal to input 551/551 of 551
+[17:06:36] variants on 50: V0 46.09 s, V1 6.36 s, V2 0.07 s; string-identical V1 50, V2 50

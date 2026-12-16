@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/jr/src/git/PyscesToolbox/research_symca/issue9_repro.py", line 11, in <module>
+    mod = pysces.model('JoesModel', dir='.')
+  File "/home/jr/src/git/pysces/pysces/PyscesModel.py", line 1516, in __init__
+    self.LoadFromFile(File, dir)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/jr/src/git/pysces/pysces/PyscesModel.py", line 1745, in LoadFromFile
+    File = input('\nPlease enter filename: ')
+EOFError: EOF when reading a line

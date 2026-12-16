@@ -1,0 +1,135 @@
+[17:14:42] reduction: 7 numerators into the ring in 0.0 s; common denominator 9 terms, degree 3, 4 symbols
+[17:14:42] common denominator factored: 2 factors, 0.0 s
+[17:14:42] reduction: 4 of 7 numerators divided by a factor, 0.0 s
+[17:14:43] reduction: 3 numerators into the ring in 0.0 s; common denominator 3 terms, degree 2, 3 symbols
+[17:14:43] common denominator irreducible (line test, 0.00 s)
+[17:14:43] reduction: 1 of 3 numerators divided by a factor, 0.0 s
+[17:14:43] reduction: 2 numerators into the ring in 0.0 s; common denominator 3 terms, degree 2, 3 symbols
+[17:14:43] common denominator irreducible (line test, 0.00 s)
+[17:14:43] reduction: 1 of 2 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysJoesModel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysJoesModel_parsetab.py'
+[17:14:43] E matrix rows cleared: 0.0 s
+[17:14:43] adjugate and determinant of the 5x5 matrix: 67 minors, 0.0 s
+[17:14:43] adj(E) and det(E) from adj(P): determinant 8 terms, 11 symbols, 0.0 s
+[17:14:43] dependent control coefficients: 3 rows, 0.0 s
+[17:14:43] control coefficient numerators to sympy: 98 terms, 0.0 s
+[17:14:43] reduction: 40 numerators into the ring in 0.0 s; common denominator 8 terms, degree 4, 11 symbols
+[17:14:43] common denominator irreducible (line test, 0.00 s)
+[17:14:43] reduction: 0 of 40 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysbranchcycle_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranchcycle_parsetab.py'
+[17:14:43] E matrix rows cleared: 0.0 s
+[17:14:43] adjugate and determinant of the 7x7 matrix: 317 minors, 0.0 s
+[17:14:43] adj(E) and det(E) from adj(P): determinant 35 terms, 19 symbols, 0.0 s
+[17:14:43] dependent control coefficients: 4 rows, 0.0 s
+[17:14:43] control coefficient numerators to sympy: 743 terms, 0.0 s
+[17:14:43] reduction: 77 numerators into the ring in 0.0 s; common denominator 35 terms, degree 7, 19 symbols
+[17:14:43] common denominator irreducible (line test, 0.00 s)
+[17:14:43] reduction: 0 of 77 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysbranched4_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched4_parsetab.py'
+[17:14:43] E matrix rows cleared: 0.0 s
+[17:14:43] adjugate and determinant of the 9x9 matrix: 666 minors, 0.0 s
+[17:14:43] adj(E) and det(E) from adj(P): determinant 63 terms, 22 symbols, 0.0 s
+[17:14:43] dependent control coefficients: 4 rows, 0.0 s
+[17:14:43] control coefficient numerators to sympy: 1661 terms, 0.0 s
+[17:14:44] reduction: 117 numerators into the ring in 0.0 s; common denominator 63 terms, degree 7, 22 symbols
+[17:14:44] common denominator irreducible (line test, 0.00 s)
+[17:14:44] reduction: 0 of 117 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyschain10_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain10_parsetab.py'
+[17:14:45] E matrix rows cleared: 0.0 s
+[17:14:45] adjugate and determinant of the 10x10 matrix: 449 minors, 0.0 s
+[17:14:45] adj(E) and det(E) from adj(P): determinant 11 terms, 19 symbols, 0.0 s
+[17:14:45] dependent control coefficients: 9 rows, 0.0 s
+[17:14:45] control coefficient numerators to sympy: 512 terms, 0.0 s
+[17:14:45] reduction: 190 numerators into the ring in 0.0 s; common denominator 11 terms, degree 9, 19 symbols
+[17:14:45] common denominator irreducible (line test, 0.00 s)
+[17:14:45] reduction: 0 of 190 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyschain12_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain12_parsetab.py'
+[17:14:45] E matrix rows cleared: 0.0 s
+[17:14:45] adjugate and determinant of the 12x12 matrix: 741 minors, 0.0 s
+[17:14:45] adj(E) and det(E) from adj(P): determinant 13 terms, 23 symbols, 0.0 s
+[17:14:45] dependent control coefficients: 11 rows, 0.0 s
+[17:14:45] control coefficient numerators to sympy: 838 terms, 0.0 s
+[17:14:45] reduction: 276 numerators into the ring in 0.0 s; common denominator 13 terms, degree 11, 23 symbols
+[17:14:45] common denominator irreducible (line test, 0.00 s)
+[17:14:45] reduction: 0 of 276 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyschain8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain8_parsetab.py'
+[17:14:46] E matrix rows cleared: 0.0 s
+[17:14:46] adjugate and determinant of the 8x8 matrix: 245 minors, 0.0 s
+[17:14:46] adj(E) and det(E) from adj(P): determinant 9 terms, 15 symbols, 0.0 s
+[17:14:46] dependent control coefficients: 7 rows, 0.0 s
+[17:14:46] control coefficient numerators to sympy: 282 terms, 0.0 s
+[17:14:46] reduction: 120 numerators into the ring in 0.0 s; common denominator 9 terms, degree 7, 15 symbols
+[17:14:46] common denominator irreducible (line test, 0.00 s)
+[17:14:46] reduction: 0 of 120 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysexamplemodel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysexamplemodel_parsetab.py'
+[17:14:46] E matrix rows cleared: 0.0 s
+[17:14:46] adjugate and determinant of the 3x3 matrix: 15 minors, 0.0 s
+[17:14:46] adj(E) and det(E) from adj(P): determinant 3 terms, 6 symbols, 0.0 s
+[17:14:46] dependent control coefficients: 1 rows, 0.0 s
+[17:14:46] control coefficient numerators to sympy: 15 terms, 0.0 s
+[17:14:46] reduction: 12 numerators into the ring in 0.0 s; common denominator 3 terms, degree 2, 6 symbols
+[17:14:46] common denominator irreducible (line test, 0.00 s)
+[17:14:46] reduction: 0 of 12 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyslin4fb_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin4fb_parsetab.py'
+[17:14:46] E matrix rows cleared: 0.0 s
+[17:14:46] adjugate and determinant of the 4x4 matrix: 37 minors, 0.0 s
+[17:14:46] adj(E) and det(E) from adj(P): determinant 5 terms, 7 symbols, 0.0 s
+[17:14:46] dependent control coefficients: 3 rows, 0.0 s
+[17:14:46] control coefficient numerators to sympy: 46 terms, 0.0 s
+[17:14:46] reduction: 28 numerators into the ring in 0.0 s; common denominator 5 terms, degree 3, 7 symbols
+[17:14:46] common denominator irreducible (line test, 0.00 s)
+[17:14:46] reduction: 0 of 28 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyslin5hill_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin5hill_parsetab.py'
+[17:14:46] E matrix rows cleared: 0.0 s
+[17:14:46] adjugate and determinant of the 5x5 matrix: 66 minors, 0.0 s
+[17:14:46] adj(E) and det(E) from adj(P): determinant 7 terms, 9 symbols, 0.0 s
+[17:14:46] dependent control coefficients: 4 rows, 0.0 s
+[17:14:46] control coefficient numerators to sympy: 89 terms, 0.0 s
+[17:14:46] reduction: 45 numerators into the ring in 0.0 s; common denominator 7 terms, degree 4, 9 symbols
+[17:14:46] common denominator irreducible (line test, 0.00 s)
+[17:14:46] reduction: 0 of 45 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysmoiety2_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety2_parsetab.py'
+[17:14:46] E matrix rows cleared: 0.0 s
+[17:14:46] adjugate and determinant of the 7x7 matrix: 137 minors, 0.0 s
+[17:14:46] adj(E) and det(E) from adj(P): determinant 40 terms, 22 symbols, 0.0 s
+[17:14:46] dependent control coefficients: 7 rows, 0.0 s
+[17:14:46] control coefficient numerators to sympy: 800 terms, 0.0 s
+[17:14:46] reduction: 98 numerators into the ring in 0.0 s; common denominator 40 terms, degree 7, 22 symbols
+[17:14:47] common denominator factored: 2 factors, 0.1 s
+[17:14:47] reduction: 58 of 98 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysmoiety6_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety6_parsetab.py'
+[17:14:47] E matrix rows cleared: 0.0 s
+[17:14:47] adjugate and determinant of the 7x7 matrix: 166 minors, 0.0 s
+[17:14:47] adj(E) and det(E) from adj(P): determinant 24 terms, 28 symbols, 0.0 s
+[17:14:47] dependent control coefficients: 7 rows, 0.0 s
+[17:14:47] control coefficient numerators to sympy: 612 terms, 0.0 s
+[17:14:47] reduction: 98 numerators into the ring in 0.0 s; common denominator 24 terms, degree 8, 28 symbols
+[17:14:47] common denominator irreducible (line test, 0.00 s)
+[17:14:47] reduction: 0 of 98 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysmoiety8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety8_parsetab.py'
+[17:14:48] E matrix rows cleared: 0.0 s
+[17:14:48] adjugate and determinant of the 9x9 matrix: 349 minors, 0.0 s
+[17:14:48] adj(E) and det(E) from adj(P): determinant 32 terms, 36 symbols, 0.0 s
+[17:14:48] dependent control coefficients: 9 rows, 0.0 s
+[17:14:48] control coefficient numerators to sympy: 1328 terms, 0.0 s
+[17:14:48] reduction: 162 numerators into the ring in 0.0 s; common denominator 32 terms, degree 10, 36 symbols
+[17:14:48] common denominator irreducible (line test, 0.00 s)
+[17:14:48] reduction: 0 of 162 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyschain20_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain20_parsetab.py'
+[17:14:50] E matrix rows cleared: 0.0 s
+[17:14:51] adjugate and determinant of the 20x20 matrix: 3109 minors, 0.0 s
+[17:14:51] adj(E) and det(E) from adj(P): determinant 21 terms, 39 symbols, 0.0 s
+[17:14:51] dependent control coefficients: 19 rows, 0.0 s
+[17:14:51] control coefficient numerators to sympy: 3422 terms, 0.2 s
+[17:14:51] reduction: 780 numerators into the ring in 0.1 s; common denominator 21 terms, degree 19, 39 symbols
+[17:14:51] common denominator irreducible (line test, 0.02 s)
+[17:14:51] reduction: 0 of 780 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysmoiety1_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety1_parsetab.py'
+[17:14:54] E matrix rows cleared: 0.0 s
+[17:14:54] adjugate and determinant of the 3x3 matrix: 16 minors, 0.0 s
+[17:14:54] adj(E) and det(E) from adj(P): determinant 6 terms, 8 symbols, 0.0 s
+[17:14:54] dependent control coefficients: 3 rows, 0.0 s
+[17:14:54] control coefficient numerators to sympy: 34 terms, 0.0 s
+[17:14:54] reduction: 18 numerators into the ring in 0.0 s; common denominator 6 terms, degree 3, 8 symbols
+[17:14:54] common denominator irreducible (line test, 0.00 s)
+[17:14:54] reduction: 0 of 18 numerators divided by a factor, 0.0 s

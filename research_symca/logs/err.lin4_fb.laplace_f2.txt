@@ -1,0 +1,7 @@
+WARNING: Couldn't create 'pysces._pyslin4fb_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin4fb_parsetab.py'
+[     0.14 s] stage row_clear: 0.001 s (cumulative 0.001 s)
+[     0.14 s] stage invert_P: 0.002 s (cumulative 0.002 s)
+[     0.16 s] stage map_back: 0.016 s (cumulative 0.016 s)
+[     0.17 s] simplify #1 matrix (7, 4) ops_in=93: 0.010 s (simplify total 0.0 s)
+[     0.19 s] internals_f1: factored D into 1 factors in 0.003 s (degrees [3])
+[     0.19 s] stage internals_f1: 0.012 s (cumulative 0.012 s)

@@ -1,0 +1,1 @@
+WARNING: Couldn't create 'pysces._pysbranched10_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched10_parsetab.py'

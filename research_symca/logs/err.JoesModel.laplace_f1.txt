@@ -1,0 +1,7 @@
+WARNING: Couldn't create 'pysces._pysJoesModel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysJoesModel_parsetab.py'
+[     0.14 s] stage row_clear: 0.002 s (cumulative 0.002 s)
+[     0.14 s] stage invert_P: 0.004 s (cumulative 0.004 s)
+[     0.18 s] stage map_back: 0.041 s (cumulative 0.041 s)
+[     0.24 s] simplify #1 matrix (8, 5) ops_in=394: 0.043 s (simplify total 0.0 s)
+[     0.28 s] internals_f1: factored D into 1 factors in 0.009 s (degrees [4])
+[     0.41 s] stage internals_f1: 0.151 s (cumulative 0.151 s)

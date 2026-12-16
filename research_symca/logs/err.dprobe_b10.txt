@@ -1,0 +1,5 @@
+[21:32:37] == branched10
+WARNING: Couldn't create 'pysces._pysbranched10_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched10_parsetab.py'
+[21:41:44] from_expr 43.63 s, D {'terms': 12544, 'deg': 19, 'gens': 51}
+[21:41:44] line test: irreducible=True in 0.24 s
+[21:51:46] reduce (irreducible D): 601.9 s, 0 divisible

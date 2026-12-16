@@ -1,0 +1,7 @@
+WARNING: Couldn't create 'pysces._pysbranchcycle_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranchcycle_parsetab.py'
+[     0.15 s] stage row_clear: 0.005 s (cumulative 0.005 s)
+[     0.17 s] stage invert_P: 0.022 s (cumulative 0.022 s)
+[     0.43 s] stage map_back: 0.253 s (cumulative 0.253 s)
+[     0.97 s] simplify #1 matrix (11, 7) ops_in=6452: 0.476 s (simplify total 0.5 s)
+[     1.56 s] internals_f1: factored D into 1 factors in 0.289 s (degrees [7])
+[     1.63 s] stage internals_f1: 0.583 s (cumulative 0.583 s)

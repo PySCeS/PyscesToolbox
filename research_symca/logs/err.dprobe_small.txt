@@ -1,0 +1,326 @@
+[21:31:07] == example_model
+WARNING: Couldn't create 'pysces._pysexamplemodel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysexamplemodel_parsetab.py'
+[21:31:07] from_expr 0.0 s, D {'terms': 3, 'deg': 2, 'gens': 6}
+[21:31:07] line test: irreducible=True in 0.0 s
+[21:31:07] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:07] factor_list 0.0 s: [[3, 2, 1]]
+[21:31:07] == JoesModel
+WARNING: Couldn't create 'pysces._pysJoesModel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysJoesModel_parsetab.py'
+[21:31:07] from_expr 0.0 s, D {'terms': 8, 'deg': 4, 'gens': 11}
+[21:31:07] line test: irreducible=True in 0.0 s
+[21:31:07] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:07] factor_list 0.01 s: [[8, 4, 1]]
+[21:31:07] from_expr 0.0 s, D {'terms': 8, 'deg': 4, 'gens': 11}
+[21:31:07] line test: irreducible=True in 0.0 s
+[21:31:07] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:07] factor_list 0.01 s: [[8, 4, 1]]
+[21:31:08] == lin4_fb
+WARNING: Couldn't create 'pysces._pyslin4fb_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin4fb_parsetab.py'
+[21:31:08] from_expr 0.0 s, D {'terms': 5, 'deg': 3, 'gens': 7}
+[21:31:08] line test: irreducible=True in 0.0 s
+[21:31:08] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:08] factor_list 0.0 s: [[5, 3, 1]]
+[21:31:08] from_expr 0.0 s, D {'terms': 5, 'deg': 3, 'gens': 7}
+[21:31:08] line test: irreducible=True in 0.0 s
+[21:31:08] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:08] factor_list 0.0 s: [[5, 3, 1]]
+[21:31:08] from_expr 0.0 s, D {'terms': 5, 'deg': 3, 'gens': 7}
+[21:31:08] line test: irreducible=True in 0.0 s
+[21:31:08] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:08] factor_list 0.0 s: [[5, 3, 1]]
+[21:31:08] == lin5_hill
+WARNING: Couldn't create 'pysces._pyslin5hill_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin5hill_parsetab.py'
+[21:31:08] from_expr 0.0 s, D {'terms': 7, 'deg': 4, 'gens': 9}
+[21:31:08] line test: irreducible=True in 0.0 s
+[21:31:08] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:08] factor_list 0.01 s: [[7, 4, 1]]
+[21:31:08] from_expr 0.0 s, D {'terms': 7, 'deg': 4, 'gens': 9}
+[21:31:08] line test: irreducible=True in 0.0 s
+[21:31:08] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:08] factor_list 0.01 s: [[7, 4, 1]]
+[21:31:08] from_expr 0.0 s, D {'terms': 7, 'deg': 4, 'gens': 9}
+[21:31:08] line test: irreducible=True in 0.0 s
+[21:31:08] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:08] factor_list 0.01 s: [[7, 4, 1]]
+[21:31:08] from_expr 0.0 s, D {'terms': 7, 'deg': 4, 'gens': 9}
+[21:31:08] line test: irreducible=True in 0.0 s
+[21:31:08] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:08] factor_list 0.01 s: [[7, 4, 1]]
+[21:31:08] == branch_cycle
+WARNING: Couldn't create 'pysces._pysbranchcycle_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranchcycle_parsetab.py'
+[21:31:08] from_expr 0.01 s, D {'terms': 35, 'deg': 7, 'gens': 19}
+[21:31:08] line test: irreducible=True in 0.0 s
+[21:31:08] reduce (irreducible D): 0.05 s, 0 divisible
+[21:31:09] factor_list 0.3 s: [[35, 7, 1]]
+[21:31:09] from_expr 0.01 s, D {'terms': 35, 'deg': 7, 'gens': 19}
+[21:31:09] line test: irreducible=True in 0.0 s
+[21:31:09] reduce (irreducible D): 0.02 s, 0 divisible
+[21:31:09] factor_list 0.24 s: [[35, 7, 1]]
+[21:31:09] from_expr 0.01 s, D {'terms': 35, 'deg': 7, 'gens': 19}
+[21:31:09] line test: irreducible=True in 0.0 s
+[21:31:09] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:09] factor_list 0.24 s: [[35, 7, 1]]
+[21:31:09] from_expr 0.01 s, D {'terms': 35, 'deg': 7, 'gens': 19}
+[21:31:09] line test: irreducible=True in 0.0 s
+[21:31:09] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:09] factor_list 0.24 s: [[35, 7, 1]]
+[21:31:09] from_expr 0.01 s, D {'terms': 35, 'deg': 7, 'gens': 19}
+[21:31:09] line test: irreducible=True in 0.0 s
+[21:31:09] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:10] factor_list 0.24 s: [[35, 7, 1]]
+[21:31:11] == chain8
+WARNING: Couldn't create 'pysces._pyschain8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain8_parsetab.py'
+[21:31:11] from_expr 0.0 s, D {'terms': 9, 'deg': 7, 'gens': 15}
+[21:31:11] line test: irreducible=True in 0.0 s
+[21:31:11] reduce (irreducible D): 0.03 s, 0 divisible
+[21:31:11] factor_list 0.04 s: [[9, 7, 1]]
+[21:31:12] from_expr 0.0 s, D {'terms': 9, 'deg': 7, 'gens': 15}
+[21:31:12] line test: irreducible=True in 0.0 s
+[21:31:12] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:12] factor_list 0.04 s: [[9, 7, 1]]
+[21:31:12] from_expr 0.0 s, D {'terms': 9, 'deg': 7, 'gens': 15}
+[21:31:12] line test: irreducible=True in 0.0 s
+[21:31:12] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:12] factor_list 0.04 s: [[9, 7, 1]]
+[21:31:12] from_expr 0.0 s, D {'terms': 9, 'deg': 7, 'gens': 15}
+[21:31:12] line test: irreducible=True in 0.0 s
+[21:31:12] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:12] factor_list 0.04 s: [[9, 7, 1]]
+[21:31:12] from_expr 0.0 s, D {'terms': 9, 'deg': 7, 'gens': 15}
+[21:31:12] line test: irreducible=True in 0.0 s
+[21:31:12] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:12] factor_list 0.04 s: [[9, 7, 1]]
+[21:31:12] from_expr 0.0 s, D {'terms': 9, 'deg': 7, 'gens': 15}
+[21:31:12] line test: irreducible=True in 0.0 s
+[21:31:12] reduce (irreducible D): 0.0 s, 0 divisible
+[21:31:12] factor_list 0.04 s: [[9, 7, 1]]
+[21:31:13] == chain10
+WARNING: Couldn't create 'pysces._pyschain10_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain10_parsetab.py'
+[21:31:13] from_expr 0.02 s, D {'terms': 11, 'deg': 9, 'gens': 19}
+[21:31:13] line test: irreducible=True in 0.01 s
+[21:31:13] reduce (irreducible D): 0.05 s, 0 divisible
+[21:31:13] factor_list 0.15 s: [[11, 9, 1]]
+[21:31:13] from_expr 0.01 s, D {'terms': 11, 'deg': 9, 'gens': 19}
+[21:31:13] line test: irreducible=True in 0.0 s
+[21:31:13] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:13] factor_list 0.14 s: [[11, 9, 1]]
+[21:31:13] from_expr 0.01 s, D {'terms': 11, 'deg': 9, 'gens': 19}
+[21:31:13] line test: irreducible=True in 0.0 s
+[21:31:13] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:13] factor_list 0.13 s: [[11, 9, 1]]
+[21:31:13] from_expr 0.01 s, D {'terms': 11, 'deg': 9, 'gens': 19}
+[21:31:13] line test: irreducible=True in 0.0 s
+[21:31:14] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:14] factor_list 0.12 s: [[11, 9, 1]]
+[21:31:14] from_expr 0.01 s, D {'terms': 11, 'deg': 9, 'gens': 19}
+[21:31:14] line test: irreducible=True in 0.0 s
+[21:31:14] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:14] factor_list 0.12 s: [[11, 9, 1]]
+[21:31:14] from_expr 0.01 s, D {'terms': 11, 'deg': 9, 'gens': 19}
+[21:31:14] line test: irreducible=True in 0.0 s
+[21:31:14] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:14] factor_list 0.12 s: [[11, 9, 1]]
+[21:31:14] from_expr 0.01 s, D {'terms': 11, 'deg': 9, 'gens': 19}
+[21:31:14] line test: irreducible=True in 0.0 s
+[21:31:14] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:14] factor_list 0.12 s: [[11, 9, 1]]
+[21:31:16] == chain12
+WARNING: Couldn't create 'pysces._pyschain12_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain12_parsetab.py'
+[21:31:17] from_expr 0.02 s, D {'terms': 13, 'deg': 11, 'gens': 23}
+[21:31:17] line test: irreducible=True in 0.01 s
+[21:31:17] reduce (irreducible D): 0.05 s, 0 divisible
+[21:31:17] factor_list 0.26 s: [[13, 11, 1]]
+[21:31:17] from_expr 0.02 s, D {'terms': 13, 'deg': 11, 'gens': 23}
+[21:31:17] line test: irreducible=True in 0.01 s
+[21:31:17] reduce (irreducible D): 0.05 s, 0 divisible
+[21:31:17] factor_list 0.26 s: [[13, 11, 1]]
+[21:31:17] from_expr 0.02 s, D {'terms': 13, 'deg': 11, 'gens': 23}
+[21:31:17] line test: irreducible=True in 0.01 s
+[21:31:17] reduce (irreducible D): 0.05 s, 0 divisible
+[21:31:18] factor_list 0.27 s: [[13, 11, 1]]
+[21:31:18] from_expr 0.02 s, D {'terms': 13, 'deg': 11, 'gens': 23}
+[21:31:18] line test: irreducible=True in 0.01 s
+[21:31:18] reduce (irreducible D): 0.06 s, 0 divisible
+[21:31:18] factor_list 0.28 s: [[13, 11, 1]]
+[21:31:18] from_expr 0.02 s, D {'terms': 13, 'deg': 11, 'gens': 23}
+[21:31:18] line test: irreducible=True in 0.01 s
+[21:31:18] reduce (irreducible D): 0.05 s, 0 divisible
+[21:31:18] factor_list 0.28 s: [[13, 11, 1]]
+[21:31:18] from_expr 0.02 s, D {'terms': 13, 'deg': 11, 'gens': 23}
+[21:31:18] line test: irreducible=True in 0.01 s
+[21:31:18] reduce (irreducible D): 0.05 s, 0 divisible
+[21:31:19] factor_list 0.28 s: [[13, 11, 1]]
+[21:31:19] from_expr 0.02 s, D {'terms': 13, 'deg': 11, 'gens': 23}
+[21:31:19] line test: irreducible=True in 0.01 s
+[21:31:19] reduce (irreducible D): 0.06 s, 0 divisible
+[21:31:19] factor_list 0.27 s: [[13, 11, 1]]
+[21:31:19] from_expr 0.02 s, D {'terms': 13, 'deg': 11, 'gens': 23}
+[21:31:19] line test: irreducible=True in 0.01 s
+[21:31:19] reduce (irreducible D): 0.05 s, 0 divisible
+[21:31:19] factor_list 0.3 s: [[13, 11, 1]]
+[21:31:23] == branched4
+WARNING: Couldn't create 'pysces._pysbranched4_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched4_parsetab.py'
+[21:31:24] from_expr 0.03 s, D {'terms': 63, 'deg': 7, 'gens': 22}
+[21:31:24] line test: irreducible=True in 0.0 s
+[21:31:24] reduce (irreducible D): 0.17 s, 0 divisible
+[21:31:25] factor_list 0.66 s: [[63, 7, 1]]
+[21:31:25] from_expr 0.02 s, D {'terms': 63, 'deg': 7, 'gens': 22}
+[21:31:25] line test: irreducible=True in 0.0 s
+[21:31:25] reduce (irreducible D): 0.07 s, 0 divisible
+[21:31:26] factor_list 0.65 s: [[63, 7, 1]]
+[21:31:26] from_expr 0.03 s, D {'terms': 63, 'deg': 7, 'gens': 22}
+[21:31:26] line test: irreducible=True in 0.0 s
+[21:31:26] reduce (irreducible D): 0.08 s, 0 divisible
+[21:31:26] factor_list 0.69 s: [[63, 7, 1]]
+[21:31:26] from_expr 0.03 s, D {'terms': 63, 'deg': 7, 'gens': 22}
+[21:31:26] line test: irreducible=True in 0.0 s
+[21:31:27] reduce (irreducible D): 0.08 s, 0 divisible
+[21:31:27] factor_list 0.65 s: [[63, 7, 1]]
+[21:31:27] from_expr 0.02 s, D {'terms': 63, 'deg': 7, 'gens': 22}
+[21:31:27] line test: irreducible=True in 0.0 s
+[21:31:27] reduce (irreducible D): 0.07 s, 0 divisible
+[21:31:28] factor_list 0.65 s: [[63, 7, 1]]
+[21:31:28] from_expr 0.02 s, D {'terms': 63, 'deg': 7, 'gens': 22}
+[21:31:28] line test: irreducible=True in 0.0 s
+[21:31:28] reduce (irreducible D): 0.07 s, 0 divisible
+[21:31:29] factor_list 0.71 s: [[63, 7, 1]]
+[21:31:29] from_expr 0.02 s, D {'terms': 63, 'deg': 7, 'gens': 22}
+[21:31:29] line test: irreducible=True in 0.0 s
+[21:31:29] reduce (irreducible D): 0.07 s, 0 divisible
+[21:31:30] factor_list 0.66 s: [[63, 7, 1]]
+[21:31:30] from_expr 0.02 s, D {'terms': 63, 'deg': 7, 'gens': 22}
+[21:31:30] line test: irreducible=True in 0.0 s
+[21:31:30] reduce (irreducible D): 0.07 s, 0 divisible
+[21:31:30] factor_list 0.66 s: [[63, 7, 1]]
+[21:31:30] from_expr 0.02 s, D {'terms': 63, 'deg': 7, 'gens': 22}
+[21:31:30] line test: irreducible=True in 0.0 s
+[21:31:30] reduce (irreducible D): 0.07 s, 0 divisible
+[21:31:31] factor_list 0.62 s: [[63, 7, 1]]
+[21:31:39] == moiety2
+WARNING: Couldn't create 'pysces._pysmoiety2_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety2_parsetab.py'
+[21:31:39] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:39] line test: irreducible=False in 0.0 s
+[21:31:39] factor_list 0.09 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:39] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:39] line test: irreducible=False in 0.0 s
+[21:31:39] factor_list 0.09 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:39] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:39] line test: irreducible=False in 0.0 s
+[21:31:39] factor_list 0.09 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:39] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:39] line test: irreducible=False in 0.0 s
+[21:31:39] factor_list 0.09 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:39] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:39] line test: irreducible=False in 0.0 s
+[21:31:40] factor_list 0.09 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:40] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:40] line test: irreducible=False in 0.0 s
+[21:31:40] factor_list 0.09 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:40] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:40] line test: irreducible=False in 0.0 s
+[21:31:40] factor_list 0.09 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:40] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:40] line test: irreducible=False in 0.0 s
+[21:31:40] factor_list 0.09 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:40] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:40] line test: irreducible=False in 0.0 s
+[21:31:40] factor_list 0.09 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:40] from_expr 0.01 s, D {'terms': 40, 'deg': 7, 'gens': 22}
+[21:31:40] line test: irreducible=False in 0.0 s
+[21:31:40] factor_list 0.1 s: [[10, 5, 1], [4, 2, 1]]
+[21:31:40] == moiety6
+WARNING: Couldn't create 'pysces._pysmoiety6_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety6_parsetab.py'
+[21:31:41] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:41] line test: irreducible=True in 0.0 s
+[21:31:41] reduce (irreducible D): 0.08 s, 0 divisible
+[21:31:41] factor_list 0.6 s: [[24, 8, 1]]
+[21:31:41] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:41] line test: irreducible=True in 0.0 s
+[21:31:41] reduce (irreducible D): 0.02 s, 0 divisible
+[21:31:42] factor_list 0.55 s: [[24, 8, 1]]
+[21:31:42] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:42] line test: irreducible=True in 0.0 s
+[21:31:42] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:42] factor_list 0.53 s: [[24, 8, 1]]
+[21:31:42] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:42] line test: irreducible=True in 0.0 s
+[21:31:42] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:43] factor_list 0.54 s: [[24, 8, 1]]
+[21:31:43] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:43] line test: irreducible=True in 0.0 s
+[21:31:43] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:44] factor_list 0.51 s: [[24, 8, 1]]
+[21:31:44] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:44] line test: irreducible=True in 0.0 s
+[21:31:44] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:44] factor_list 0.52 s: [[24, 8, 1]]
+[21:31:44] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:44] line test: irreducible=True in 0.0 s
+[21:31:44] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:45] factor_list 0.52 s: [[24, 8, 1]]
+[21:31:45] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:45] line test: irreducible=True in 0.0 s
+[21:31:45] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:45] factor_list 0.52 s: [[24, 8, 1]]
+[21:31:45] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:45] line test: irreducible=True in 0.0 s
+[21:31:45] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:46] factor_list 0.52 s: [[24, 8, 1]]
+[21:31:46] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:46] line test: irreducible=True in 0.0 s
+[21:31:46] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:46] factor_list 0.51 s: [[24, 8, 1]]
+[21:31:46] from_expr 0.01 s, D {'terms': 24, 'deg': 8, 'gens': 28}
+[21:31:46] line test: irreducible=True in 0.0 s
+[21:31:46] reduce (irreducible D): 0.01 s, 0 divisible
+[21:31:47] factor_list 0.53 s: [[24, 8, 1]]
+[21:31:50] == moiety8
+WARNING: Couldn't create 'pysces._pysmoiety8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety8_parsetab.py'
+[21:31:51] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:31:51] line test: irreducible=True in 0.01 s
+[21:31:51] reduce (irreducible D): 0.18 s, 0 divisible
+[21:31:53] factor_list 1.64 s: [[32, 10, 1]]
+[21:31:53] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:31:53] line test: irreducible=True in 0.0 s
+[21:31:53] reduce (irreducible D): 0.07 s, 0 divisible
+[21:31:55] factor_list 1.7 s: [[32, 10, 1]]
+[21:31:55] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:31:55] line test: irreducible=True in 0.01 s
+[21:31:55] reduce (irreducible D): 0.12 s, 0 divisible
+[21:31:57] factor_list 2.14 s: [[32, 10, 1]]
+[21:31:57] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:31:57] line test: irreducible=True in 0.01 s
+[21:31:57] reduce (irreducible D): 0.07 s, 0 divisible
+[21:31:59] factor_list 1.7 s: [[32, 10, 1]]
+[21:31:59] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:31:59] line test: irreducible=True in 0.0 s
+[21:31:59] reduce (irreducible D): 0.07 s, 0 divisible
+[21:32:01] factor_list 1.68 s: [[32, 10, 1]]
+[21:32:01] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:32:01] line test: irreducible=True in 0.01 s
+[21:32:01] reduce (irreducible D): 0.07 s, 0 divisible
+[21:32:02] factor_list 1.65 s: [[32, 10, 1]]
+[21:32:02] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:32:02] line test: irreducible=True in 0.01 s
+[21:32:02] reduce (irreducible D): 0.07 s, 0 divisible
+[21:32:04] factor_list 1.67 s: [[32, 10, 1]]
+[21:32:04] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:32:04] line test: irreducible=True in 0.01 s
+[21:32:04] reduce (irreducible D): 0.07 s, 0 divisible
+[21:32:06] factor_list 1.64 s: [[32, 10, 1]]
+[21:32:06] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:32:06] line test: irreducible=True in 0.01 s
+[21:32:06] reduce (irreducible D): 0.07 s, 0 divisible
+[21:32:08] factor_list 1.63 s: [[32, 10, 1]]
+[21:32:08] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:32:08] line test: irreducible=True in 0.01 s
+[21:32:08] reduce (irreducible D): 0.07 s, 0 divisible
+[21:32:10] factor_list 1.83 s: [[32, 10, 1]]
+[21:32:10] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:32:10] line test: irreducible=True in 0.01 s
+[21:32:10] reduce (irreducible D): 0.08 s, 0 divisible
+[21:32:11] factor_list 1.74 s: [[32, 10, 1]]
+[21:32:11] from_expr 0.03 s, D {'terms': 32, 'deg': 10, 'gens': 36}
+[21:32:11] line test: irreducible=True in 0.0 s
+[21:32:12] reduce (irreducible D): 0.07 s, 0 divisible
+[21:32:13] factor_list 1.58 s: [[32, 10, 1]]

@@ -1,0 +1,1 @@
+{"model": "branched6", "from_expr_s": 0.79, "D": {"terms": 703, "deg": 11, "gens": 35}, "n_numerators": 280, "line_irreducible": true, "line_test_s": 0.01, "reduce_new_s": 4.83, "n_divisible": 0, "n_degree_filtered": 280, "factor_list_s": 46.85, "factors": [[703, 11, 1]], "reduce_old_s": 47.0, "same_as_old": true, "peak_rss_mb": 393, "total_s": 136.3}

@@ -1,0 +1,7 @@
+WARNING: Couldn't create 'pysces._pysbranched4_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched4_parsetab.py'
+[     0.17 s] stage row_clear: 0.007 s (cumulative 0.007 s)
+[     0.21 s] stage invert_P: 0.042 s (cumulative 0.042 s)
+[     0.79 s] stage map_back: 0.578 s (cumulative 0.578 s)
+[     2.10 s] simplify #1 matrix (13, 9) ops_in=17494: 1.185 s (simplify total 1.2 s)
+[     3.41 s] internals_f1: factored D into 1 factors in 0.660 s (degrees [7])
+[     3.55 s] stage internals_f1: 1.250 s (cumulative 1.250 s)

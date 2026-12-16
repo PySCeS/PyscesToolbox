@@ -1,0 +1,4 @@
+{"model": "chain20", "method": "laplace", "n": 20, "do_symca_s": 148.67, "row_clear": 0.008, "domain": "ZZ[ecR10_S9,ecR10_S10,ecR11_S10,ecR11_S1...", "n_gens": 39, "cache_size": 3109, "invert_P": 0.309, "map_back": 3.195, "simplify": 143.776, "numeric_bad": 0, "ref": "none", "peak_rss_mb": 313}
+{"model": "moiety14", "method": "laplace", "n": 15, "do_symca_s": 65.62, "row_clear": 0.051, "domain": "ZZ[ADP,ATP,J_ATPsynth,J_R13,ecATPsynth_A...", "n_gens": 60, "cache_size": 1618, "invert_P": 0.587, "map_back": 6.702, "simplify": 54.331, "numeric_bad": 0, "ref": "none", "peak_rss_mb": 363}
+{"model": "branched5", "method": "laplace", "status": "TIMEOUT/ERROR (see err.branched5.laplace.txt)"}
+{"model": "branched10", "method": "laplace", "status": "TIMEOUT/ERROR (see err.branched10.laplace.txt)"}

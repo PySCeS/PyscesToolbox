@@ -1,0 +1,14 @@
+WARNING: Couldn't create 'pysces._pysmoiety2_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety2_parsetab.py'
+[     0.18 s] stage invert: 0.021 s (cumulative 0.021 s)
+[     0.23 s] stage solve_dep: 0.054 s (cumulative 0.054 s)
+[     0.35 s] stage fix_expressions: 0.117 s (cumulative 0.117 s)
+[     0.40 s] internals: start, 98 numerators (peak 293 MB)
+[     0.40 s] internals: not polynomial, falling back to cancel() per coefficient
+[     1.97 s] stage internals: 1.576 s (cumulative 1.576 s)
+[     1.99 s] stage fix_expressions: 0.021 s (cumulative 0.138 s)
+[     2.00 s] stage fix_expressions: 0.001 s (cumulative 0.139 s)
+[     2.01 s] stage fix_expressions: 0.001 s (cumulative 0.140 s)
+[     2.01 s] stage fix_expressions: 0.002 s (cumulative 0.142 s)
+[     2.01 s] do_symca done in 2.0 s (peak 295 MB); saving expressions
+[     2.07 s] expressions saved to moiety2.module.res in 0.1 s; numeric check
+[     2.07 s] numeric check done in 0.0 s: 0 bad

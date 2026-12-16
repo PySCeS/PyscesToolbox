@@ -1,0 +1,30 @@
+[21:32:35] == branched5
+WARNING: Couldn't create 'pysces._pysbranched5_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched5_parsetab.py'
+[21:32:38] from_expr 0.24 s, D {'terms': 296, 'deg': 10, 'gens': 31}
+[21:32:38] line test: irreducible=True in 0.01 s
+[21:32:39] reduce (irreducible D): 1.03 s, 0 divisible
+[21:32:51] factor_list 11.63 s: [[296, 10, 1]]
+[21:33:11] == chain20
+WARNING: Couldn't create 'pysces._pyschain20_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain20_parsetab.py'
+[21:33:13] from_expr 0.13 s, D {'terms': 21, 'deg': 19, 'gens': 39}
+[21:33:13] line test: irreducible=True in 0.06 s
+[21:33:13] reduce (irreducible D): 0.35 s, 0 divisible
+[21:33:16] factor_list 2.57 s: [[21, 19, 1]]
+[21:33:16] from_expr 0.13 s, D {'terms': 21, 'deg': 19, 'gens': 39}
+[21:33:16] line test: irreducible=True in 0.06 s
+[21:33:16] reduce (irreducible D): 0.35 s, 0 divisible
+[21:33:20] factor_list 3.76 s: [[21, 19, 1]]
+[21:33:31] == moiety14
+WARNING: Couldn't create 'pysces._pysmoiety14_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety14_parsetab.py'
+[21:33:34] from_expr 0.32 s, D {'terms': 56, 'deg': 16, 'gens': 60}
+[21:33:34] line test: irreducible=True in 0.02 s
+[21:33:35] reduce (irreducible D): 0.53 s, 0 divisible
+[21:33:54] factor_list 19.8 s: [[56, 16, 1]]
+[21:33:55] from_expr 0.24 s, D {'terms': 56, 'deg': 16, 'gens': 60}
+[21:33:55] line test: irreducible=True in 0.02 s
+[21:33:55] reduce (irreducible D): 0.52 s, 0 divisible
+[21:34:16] factor_list 21.09 s: [[56, 16, 1]]
+[21:34:16] from_expr 0.26 s, D {'terms': 56, 'deg': 16, 'gens': 60}
+[21:34:16] line test: irreducible=True in 0.02 s
+[21:34:17] reduce (irreducible D): 0.58 s, 0 divisible
+[21:34:38] factor_list 21.06 s: [[56, 16, 1]]

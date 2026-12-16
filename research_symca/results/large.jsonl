@@ -1,0 +1,3 @@
+{"model": "moiety14", "method": "adj_det", "status": "MEMORY", "peak_rss_mb": 6864, "row_clear": 0.058, "domain": "ZZ[ADP,ATP,J_ATPsynth,J_R13,ecATPsynth_A...", "n_gens": 60}
+{"model": "branched10", "method": "adj_det", "status": "MEMORY", "peak_rss_mb": 6798, "row_clear": 0.021, "domain": "ZZ[J_B2,J_B4,J_B6,J_B8,J_B10,J_C1,J_C3,J...", "n_gens": 51}
+{"model": "chain20", "method": "adj_det", "status": "MEMORY", "peak_rss_mb": 6633, "row_clear": 0.009, "domain": "ZZ[ecR10_S9,ecR10_S10,ecR11_S10,ecR11_S1...", "n_gens": 39}

@@ -1,0 +1,2 @@
+/home/jr/src/git/PyscesToolbox/psctb/utils/misc/_misc.py:417: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if type is 'mca':

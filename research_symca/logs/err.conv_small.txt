@@ -1,0 +1,48 @@
+[16:50:23] == example_model
+WARNING: Couldn't create 'pysces._pysexamplemodel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysexamplemodel_parsetab.py'
+[16:50:24] fix_expressions 0.0 s
+[16:50:24] to_expr totals so far {'n': 13, 'as_expr_s': 0.0, 'expand_s': 0.0, 'terms': 18}
+[16:50:24] from_expr 0.0 s, D {'terms': 3, 'gens': 6}, irreducible True
+[16:50:24] den as_expr 0.0 s, expand 0.0 s, == input: True/True
+[16:50:24] numerators as_expr 0.00 s, expand 0.00 s, equal to input 12/12 of 12
+[16:50:24] variants on 12: V0 0.00 s, V1 0.00 s, V2 0.00 s; string-identical V1 12, V2 12
+[16:50:24] == chain12
+WARNING: Couldn't create 'pysces._pyschain12_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain12_parsetab.py'
+[16:50:24] fix_expressions 0.0 s
+[16:50:24] to_expr totals so far {'n': 277, 'as_expr_s': 0.03, 'expand_s': 0.07, 'terms': 851}
+[16:50:24] from_expr 0.01 s, D {'terms': 13, 'gens': 23}, irreducible True
+[16:50:24] den as_expr 0.001 s, expand 0.0 s, == input: True/True
+[16:50:24] numerators as_expr 0.03 s, expand 0.00 s, equal to input 276/276 of 276
+[16:50:25] variants on 276: V0 0.03 s, V1 0.00 s, V2 0.00 s; string-identical V1 276, V2 276
+[16:50:25] == branched4
+WARNING: Couldn't create 'pysces._pysbranched4_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched4_parsetab.py'
+[16:50:25] fix_expressions 0.05 s
+[16:50:25] to_expr totals so far {'n': 118, 'as_expr_s': 0.04, 'expand_s': 0.11, 'terms': 1724}
+[16:50:25] from_expr 0.02 s, D {'terms': 63, 'gens': 22}, irreducible True
+[16:50:25] den as_expr 0.002 s, expand 0.0 s, == input: True/True
+[16:50:25] numerators as_expr 0.04 s, expand 0.03 s, equal to input 117/117 of 117
+[16:50:26] variants on 117: V0 0.07 s, V1 0.01 s, V2 0.00 s; string-identical V1 117, V2 117
+[16:50:26] == moiety2
+WARNING: Couldn't create 'pysces._pysmoiety2_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety2_parsetab.py'
+[16:50:27] fix_expressions 0.01 s
+[16:50:27] to_expr totals so far {'n': 79, 'as_expr_s': 0.02, 'expand_s': 0.04, 'terms': 840}
+[16:50:27] from_expr 0.01 s, D {'terms': 40, 'gens': 22}, irreducible False
+[16:50:27] den as_expr 0.001 s, expand 0.0 s, == input: True/True
+[16:50:27] numerators as_expr 0.01 s, expand 0.00 s, equal to input 98/98 of 98
+[16:50:27] variants on 98: V0 0.02 s, V1 0.00 s, V2 0.00 s; string-identical V1 98, V2 98
+[16:50:27] == moiety8
+WARNING: Couldn't create 'pysces._pysmoiety8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety8_parsetab.py'
+[16:50:27] fix_expressions 0.01 s
+[16:50:28] to_expr totals so far {'n': 163, 'as_expr_s': 0.05, 'expand_s': 0.1, 'terms': 1360}
+[16:50:28] from_expr 0.03 s, D {'terms': 32, 'gens': 36}, irreducible True
+[16:50:28] den as_expr 0.001 s, expand 0.003 s, == input: True/True
+[16:50:28] numerators as_expr 0.04 s, expand 0.10 s, equal to input 162/162 of 162
+[16:50:29] variants on 162: V0 0.09 s, V1 0.01 s, V2 0.00 s; string-identical V1 162, V2 162
+[16:50:29] == branched5
+WARNING: Couldn't create 'pysces._pysbranched5_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched5_parsetab.py'
+[16:50:31] fix_expressions 0.55 s
+[16:50:32] to_expr totals so far {'n': 205, 'as_expr_s': 0.45, 'expand_s': 1.03, 'terms': 11684}
+[16:50:32] from_expr 0.19 s, D {'terms': 296, 'gens': 31}, irreducible True
+[16:50:32] den as_expr 0.011 s, expand 0.0 s, == input: True/True
+[16:50:33] numerators as_expr 0.41 s, expand 0.32 s, equal to input 204/204 of 204
+[16:50:43] variants on 204: V0 0.65 s, V1 0.05 s, V2 0.00 s; string-identical V1 204, V2 204

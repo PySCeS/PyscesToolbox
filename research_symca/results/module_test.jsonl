@@ -1,0 +1,5 @@
+{"model": "JoesModel", "method": "module", "status": "TIMEOUT/ERROR (see logs/err.JoesModel.module.txt)"}
+{"model": "moiety2", "method": "module", "n": 7, "do_symca_s": 1.96, "invert": 0.021, "solve_dep": 0.054, "fix_expressions": 0.142, "internals": 1.576, "res_file": "moiety2.module.res", "numeric_bad": 0, "ref": "IDENTICAL", "maxima_ref_s": 11.75, "peak_rss_mb": 296}
+{"model": "branched5", "method": "module", "status": "TIMEOUT/ERROR (see logs/err.branched5.module.txt)"}
+{"model": "JoesModel", "method": "module", "n": 5, "do_symca_s": 0.12, "invert": 0.005, "solve_dep": 0.008, "fix_expressions": 0.002, "internals": 0.012, "res_file": "JoesModel.module.res", "numeric_bad": 0, "ref": "IDENTICAL", "maxima_ref_s": 4.62, "peak_rss_mb": 293}
+{"model": "branched5", "method": "module", "n": 12, "do_symca_s": 15.18, "invert": 0.165, "solve_dep": 1.433, "fix_expressions": 0.551, "internals": 11.899, "res_file": "branched5.module.res", "numeric_bad": 0, "ref": "IDENTICAL", "maxima_ref_s": 132.91, "peak_rss_mb": 321}

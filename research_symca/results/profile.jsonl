@@ -1,0 +1,1 @@
+{"model": "chain20", "method": "laplace", "n": 20, "do_symca_s": 155.29, "row_clear": 0.009, "domain": "ZZ[ecR10_S9,ecR10_S10,ecR11_S10,ecR11_S1...", "n_gens": 39, "cache_size": 3109, "invert_P": 0.34, "map_back": 3.63, "simplify": 149.766, "numeric_bad": 0, "ref": "none", "peak_rss_mb": 314}

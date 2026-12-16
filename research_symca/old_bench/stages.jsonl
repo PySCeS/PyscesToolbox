@@ -1,0 +1,8 @@
+{"model": "chain12", "method": "dm_inv", "status": "TIMEOUT(600s)/ERROR"}
+{"model": "chain12", "method": "custom_cancel", "shape": [12, 12], "det_raw_s": 0.03, "det_raw_chars": 1056, "det_cancel_s": 0.03, "det_terms": 13}
+{"model": "chain20", "method": "dm_inv", "status": "TIMEOUT(600s)/ERROR"}
+{"model": "chain20", "method": "custom_cancel", "shape": [20, 20], "det_raw_s": 0.15, "det_raw_chars": 2828, "det_cancel_s": 0.13, "det_terms": 21}
+{"model": "moiety14", "method": "custom_cancel", "shape": [15, 15], "det_raw_s": 0.1, "det_raw_chars": 8227, "det_cancel_s": 0.84, "det_terms": 28}
+{"model": "branched10", "method": "dm_inv", "status": "TIMEOUT(600s)/ERROR"}
+{"model": "branched10", "method": "custom_cancel", "status": "TIMEOUT(600s)/ERROR"}
+{"model": "moiety14", "method": "dm_inv", "status": "TIMEOUT(600s)/ERROR"}

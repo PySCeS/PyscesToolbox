@@ -1,0 +1,7 @@
+WARNING: Couldn't create 'pysces._pysmoiety8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety8_parsetab.py'
+[     0.26 s] stage row_clear: 0.032 s (cumulative 0.032 s)
+[     0.34 s] stage invert_P: 0.084 s (cumulative 0.084 s)
+[     1.40 s] stage map_back: 1.065 s (cumulative 1.065 s)
+[     2.41 s] simplify #1 matrix (18, 9) ops_in=12595: 0.854 s (simplify total 0.9 s)
+[     2.95 s] internals_f1: non-polynomial input, falling back to canon
+[     6.84 s] stage internals_f1: 3.907 s (cumulative 3.907 s)

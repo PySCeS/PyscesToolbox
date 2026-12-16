@@ -1,0 +1,1 @@
+{"model": "JoesModel", "method": "laplace", "n": 5, "do_symca_s": 0.29, "row_clear": 0.002, "domain": "ZZ[J_V1,J_V2,J_V5,ecV1_S1,ecV1_S3,ecV2_S...", "n_gens": 11, "cache_size": 67, "invert_P": 0.003, "map_back": 0.036, "simplify": 0.146, "numeric_bad": 0, "ref": "IDENTICAL", "maxima_ref_s": 4.62, "peak_rss_mb": 292}

@@ -1,0 +1,6 @@
+{"model": "moiety14", "pipe": "sympy_cancel", "status": "TIMEOUT(600s)/ERROR"}
+{"model": "moiety14", "pipe": "maxima", "status": "TIMEOUT(600s)/ERROR"}
+{"model": "branched10", "pipe": "maxima", "status": "TIMEOUT(600s)/ERROR"}
+{"model": "chain20", "pipe": "maxima", "status": "TIMEOUT(600s)/ERROR"}
+{"model": "branched10", "pipe": "sympy_cancel", "status": "TIMEOUT(600s)/ERROR"}
+{"model": "chain20", "pipe": "sympy_cancel", "status": "TIMEOUT(600s)/ERROR"}

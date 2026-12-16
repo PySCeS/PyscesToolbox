@@ -1,0 +1,14 @@
+{"model": "chain8", "pipe": "sympy_cancel", "total_s": 1.31, "do_symca_s": 1.1, "simp_s": 0.79, "calls": 241, "n_cc": 120, "denom_terms": 9, "blocks": 1, "numeric_bad": 0, "hash": "07393c3b"}
+{"model": "chain8", "pipe": "maxima", "total_s": 10.55, "do_symca_s": 10.24, "simp_s": 9.92, "calls": 241, "n_cc": 120, "denom_terms": 9, "blocks": 1, "numeric_bad": 0, "hash": "931af2ec"}
+{"model": "chain10", "pipe": "sympy_cancel", "total_s": 3.84, "do_symca_s": 3.42, "simp_s": 2.68, "calls": 381, "n_cc": 190, "denom_terms": 11, "blocks": 1, "numeric_bad": 0, "hash": "7ee26cdf"}
+{"model": "chain10", "pipe": "maxima", "total_s": 17.89, "do_symca_s": 17.43, "simp_s": 16.72, "calls": 381, "n_cc": 190, "denom_terms": 11, "blocks": 1, "numeric_bad": 0, "hash": "3c2dc043"}
+{"model": "chain12", "pipe": "sympy_cancel", "total_s": 1775.64, "do_symca_s": 1774.62, "simp_s": 1772.96, "calls": 553, "n_cc": 276, "denom_terms": 13, "blocks": 1, "numeric_bad": 0, "hash": "dd54914c"}
+{"model": "chain12", "pipe": "maxima", "total_s": 36.8, "do_symca_s": 35.59, "simp_s": 33.33, "calls": 553, "n_cc": 276, "denom_terms": 13, "blocks": 1, "numeric_bad": 0, "hash": "cf17a1b8"}
+{"model": "branched4", "pipe": "sympy_cancel", "total_s": 15.84, "do_symca_s": 9.04, "simp_s": 8.15, "calls": 235, "n_cc": 117, "denom_terms": 63, "blocks": 1, "numeric_bad": 0, "hash": "8182d35b"}
+{"model": "branched4", "pipe": "maxima", "total_s": 22.99, "do_symca_s": 16.51, "simp_s": 15.56, "calls": 235, "n_cc": 117, "denom_terms": 63, "blocks": 1, "numeric_bad": 0, "hash": "8182d35b"}
+{"model": "branched5", "pipe": "sympy_cancel", "status": "TIMEOUT/ERROR"}
+{"model": "branched5", "pipe": "maxima", "total_s": 267.21, "do_symca_s": 98.15, "simp_s": 93.74, "calls": 409, "n_cc": 204, "denom_terms": 296, "blocks": 1, "numeric_bad": 0, "hash": "45bad0d2"}
+{"model": "branched6", "pipe": "sympy_cancel", "status": "TIMEOUT/ERROR"}
+{"model": "branched6", "pipe": "maxima", "total_s": 1714.99, "do_symca_s": 471.76, "simp_s": 461.6, "calls": 561, "n_cc": 280, "denom_terms": 703, "blocks": 1, "numeric_bad": 0, "hash": "0f9cbb91"}
+{"model": "moiety6", "pipe": "sympy_cancel", "status": "TIMEOUT/ERROR"}
+{"model": "moiety6", "pipe": "maxima", "total_s": 10.86, "do_symca_s": 9.92, "simp_s": 9.32, "calls": 197, "n_cc": 98, "denom_terms": 24, "blocks": 1, "numeric_bad": 0, "hash": "13a9ed6f"}

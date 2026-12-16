@@ -1,0 +1,23 @@
+WARNING: Couldn't create 'pysces._pysbranched5_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched5_parsetab.py'
+[     0.36 s] stage invert: 0.165 s (cumulative 0.165 s)
+[     1.79 s] stage solve_dep: 1.433 s (cumulative 1.433 s)
+[     2.34 s] stage fix_expressions: 0.550 s (cumulative 0.550 s)
+[     2.84 s] internals: start, 204 numerators (peak 305 MB)
+[     2.87 s] internals: D in ring: 296 terms, degree 10, 31 gens, 0.0 s (peak 305 MB)
+[     2.91 s] internals: 50/204 numerators in ring, 0.1 s (peak 305 MB)
+[     2.96 s] internals: 100/204 numerators in ring, 0.1 s (peak 305 MB)
+[     3.02 s] internals: 150/204 numerators in ring, 0.2 s (peak 306 MB)
+[     3.06 s] internals: 200/204 numerators in ring, 0.2 s (peak 307 MB)
+[     3.06 s] internals: 204/204 numerators in ring, 0.2 s (peak 307 MB)
+[     3.06 s] internals: factoring D
+[    13.64 s] internals: factored D into 1 factors in 10.6 s (degrees [10], peak 316 MB)
+[    13.90 s] internals: 50/204 reduced, 11.1 s (peak 316 MB)
+[    14.20 s] internals: 100/204 reduced, 11.4 s (peak 316 MB)
+[    14.46 s] internals: 150/204 reduced, 11.6 s (peak 316 MB)
+[    14.72 s] internals: 200/204 reduced, 11.9 s (peak 316 MB)
+[    14.74 s] internals: 204/204 reduced, 11.9 s (peak 316 MB)
+[    14.74 s] stage internals: 11.899 s (cumulative 11.899 s)
+[    14.74 s] stage fix_expressions: 0.001 s (cumulative 0.551 s)
+[    15.26 s] do_symca done in 15.2 s (peak 316 MB); saving expressions
+[    16.38 s] expressions saved to branched5.module.res in 1.1 s; numeric check
+[    16.43 s] numeric check done in 0.1 s: 0 bad
