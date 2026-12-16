@@ -7,6 +7,11 @@ original references were produced with maxima (``generate_maxima_reference.py``)
 appear as factors (``ATP*ecR1_S1*...``) instead of in denominators (``.../ATP``), so the
 expressions differ as strings but not in value. This script regenerated those three files.
 
+It also generated ``moiety14.json.gz`` (gzipped afterwards; the script then keeps it
+gzipped), which has no maxima original (only the check against
+pysces MCA applies). branched10 has no reference: its values are checked against pysces
+only, because the reference would be large and slow to generate and compare.
+
 Before it overwrites an existing reference, it checks that every control coefficient
 and every ``internal_fixed`` block is algebraically equal to the existing one
 (``new_num*old_den - old_num*new_den`` expands to zero; blocks are matched by their set
