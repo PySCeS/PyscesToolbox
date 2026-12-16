@@ -319,6 +319,11 @@ class SymcaToolBox(object):
             new_cc_num = cc_num[:]
         else:
             new_cc_num = cc_num[:, :]
+        # (``all`` is shadowed in this module, hence ``not any``)
+        if cd_denom == 1 and not any(fraction(each)[1] != 1 for each in new_cc_num):
+            # nothing to clear (no moieties); the expressions from ``solve_dep`` are
+            # already expanded
+            return new_cc_num, cd_num
         for i, each in enumerate(new_cc_num):
             new_cc_num[i] = (each * cd_denom).expand()
         return new_cc_num, cd_num.expand()

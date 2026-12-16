@@ -17,21 +17,33 @@ to simplify. Instead:
    term, so a pair is reduced with exponent minima and one integer gcd, without a
    multivariate polynomial GCD (:func:`_reduce`).
 4. For the ``internal_fixed`` grouping, each control coefficient N / D is reduced by dividing
-   N exactly by the factors of D, which is factored only once (:func:`make_internals_dict`).
+   N exactly by the factors of D (:func:`make_internals_dict`). D is usually irreducible,
+   which a cheap test on a random line usually proves (:func:`_certified_irreducible`);
+   only otherwise is D factored. A numerator is divided only if its degrees allow it.
 
 The results are brought into the same normal form as ``sympy.cancel`` (and the former maxima
 backend): numerator and denominator expanded, common integer content removed, the
 denominator's leading coefficient positive, with generators in ``sympy.Poly``'s default order.
+
+Progress and timings of each stage are logged at INFO level to the logger of this module,
+e.g. with ``logging.basicConfig(level=logging.INFO)``.
 """
 
+import logging
+import math
+import random
+import time
 from collections import namedtuple
+from fractions import Fraction
 
-from sympy import ZZ, Add, Matrix, Poly, S, cancel, fraction, lcm, together
+from sympy import ZZ, Add, Dummy, Matrix, Poly, S, cancel, fraction, lcm, together
 from sympy.polys.matrices import DomainMatrix
 from sympy.polys.polyerrors import CoercionFailed
 from sympy.polys.rings import PolyRing
 
 __all__ = ['PolynomialInverse', 'invert', 'make_internals_dict', 'solve_dep']
+
+logger = logging.getLogger(__name__)
 
 PolynomialInverse = namedtuple('PolynomialInverse', ['ring', 'adjugate'])
 PolynomialInverse.__doc__ = """adj(E) as (numerator, single-term denominator) pairs."""
@@ -114,6 +126,7 @@ def _sparse_det(sdm, rows, cols, cache, zero, one):
 
 def laplace_adjugate(dmatrix):
     """adj and det of a square DomainMatrix, as lists of domain elements."""
+    start = time.perf_counter()
     domain = dmatrix.domain
     sdm = dmatrix.to_sparse().rep
     n = dmatrix.shape[0]
@@ -129,6 +142,13 @@ def laplace_adjugate(dmatrix):
             cols = tuple(k for k in full if k != i)
             minor = _sparse_det(sdm, rows, cols, cache, zero, one)
             adj[i][j] = minor if (i + j) % 2 == 0 else -minor
+    logger.info(
+        'adjugate and determinant of the %dx%d matrix: %d minors, %.1f s',
+        n,
+        n,
+        len(cache),
+        time.perf_counter() - start,
+    )
     return adj, det
 
 
@@ -184,10 +204,11 @@ def _from_expr(ring, expr):
 
 
 def _to_expr(pair):
+    # as_expr() of a ring element is already expanded
     num, den = pair
     if not num:
         return S.Zero
-    return num.as_expr().expand() / den.as_expr().expand()
+    return num.as_expr() / den.as_expr()
 
 
 def _lift(ring, pair):
@@ -205,7 +226,9 @@ def invert(matrix):
     adj(E) as reduced (numerator, single-term denominator) pairs, for :func:`solve_dep`;
     ``common_denominator`` is det(E) as a sympy expression in normal form.
     """
+    start = time.perf_counter()
     poly_matrix, factors = row_clear(matrix)
+    logger.info('E matrix rows cleared: %.1f s', time.perf_counter() - start)
     symbols = set().union(*(e.free_symbols for e in poly_matrix))
     symbols |= set().union(*(r.free_symbols for r in factors))
     ring = _ring(symbols)
@@ -224,6 +247,7 @@ def invert(matrix):
     adj, det = laplace_adjugate(dmatrix)
 
     # adj(E) = adj(P) D_r / prod(r), det(E) = det(P) / prod(r)
+    start = time.perf_counter()
     row_terms = [_term(ring, r) for r in factors]
     prod_r = ring.one
     for r in row_terms:
@@ -234,6 +258,12 @@ def invert(matrix):
         for i in range(n)
     ]
     common_denominator = _to_expr(_reduce(ring, det, prod_r))
+    logger.info(
+        'adj(E) and det(E) from adj(P): determinant %d terms, %d symbols, %.1f s',
+        len(det),
+        ring.ngens,
+        time.perf_counter() - start,
+    )
     return PolynomialInverse(ring, adjugate), common_denominator
 
 
@@ -270,9 +300,21 @@ def solve_dep(inverse, scaledk0, scaledl0, num_ind_fluxes):
             )
         return out
 
+    start = time.perf_counter()
     j_ccd = dependent(scaledk0, j_cci)
     s_ccd = dependent(scaledl0, s_cci)
+    logger.info(
+        'dependent control coefficients: %d rows, %.1f s',
+        len(j_ccd) + len(s_ccd),
+        time.perf_counter() - start,
+    )
+    start = time.perf_counter()
     rows = [[_to_expr(p) for p in row] for row in j_cci + j_ccd + s_cci + s_ccd]
+    logger.info(
+        'control coefficient numerators to sympy: %d terms, %.1f s',
+        sum(len(p[0]) for row in j_cci + j_ccd + s_cci + s_ccd for p in row),
+        time.perf_counter() - start,
+    )
     cc_sol = Matrix(rows)
     n_jd = len(j_ccd)
     cc_i_num = Matrix(rows[:num_ind_fluxes] + rows[num_ind_fluxes + n_jd :][: len(s_cci)])
@@ -284,43 +326,186 @@ def _canon(expr):
     return num.expand() / den.expand()
 
 
+def _degrees(poly):
+    """(degree in each generator, total degree) of a nonzero ring element."""
+    per_gen = [0] * poly.ring.ngens
+    total = 0
+    for monom in poly.itermonoms():
+        total = max(total, sum(monom))
+        for i, e in enumerate(monom):
+            per_gen[i] = max(per_gen[i], e)
+    return per_gen, total
+
+
+def _may_divide(num_degrees, factor_degrees):
+    """False if a polynomial with num_degrees cannot be a multiple of one with
+    factor_degrees (both from :func:`_degrees`)."""
+    (num_per_gen, num_total), (f_per_gen, f_total) = num_degrees, factor_degrees
+    return num_total >= f_total and all(n >= f for n, f in zip(num_per_gen, f_per_gen))
+
+
+def _restrict_to_line(poly, a, b, degree):
+    """
+    Integer coefficients, highest degree first, of a positive multiple of the univariate
+    polynomial poly(a + b t), i.e. poly with x_i = a_i + b_i t.
+
+    poly(a + b t) is evaluated exactly at t = 0, ..., degree and interpolated.
+    """
+    terms = [
+        (int(c), [(i, e) for i, e in enumerate(m) if e]) for m, c in poly.iterterms()
+    ]
+    max_exp = [0] * len(a)
+    for _, monom in terms:
+        for i, e in monom:
+            max_exp[i] = max(max_exp[i], e)
+    values = []
+    for t in range(degree + 1):
+        powers = []
+        for i in range(len(a)):
+            x = a[i] + b[i] * t
+            row = [1]
+            for _ in range(max_exp[i]):
+                row.append(row[-1] * x)
+            powers.append(row)
+        total = 0
+        for c, monom in terms:
+            for i, e in monom:
+                c *= powers[i][e]
+            total += c
+        values.append(total)
+    # Newton divided differences, then the Newton form in the monomial basis
+    diffs = [Fraction(v) for v in values]
+    newton = [diffs[0]]
+    for k in range(1, degree + 1):
+        diffs = [(diffs[i + 1] - diffs[i]) / k for i in range(len(diffs) - 1)]
+        newton.append(diffs[0])
+    coeffs = [Fraction(0)] * (degree + 1)  # lowest degree first
+    basis = [Fraction(1)]  # t (t - 1) ... (t - k + 1)
+    for k, c in enumerate(newton):
+        for i, x in enumerate(basis):
+            coeffs[i] += c * x
+        shifted = [Fraction(0)] * (len(basis) + 1)
+        for i, x in enumerate(basis):
+            shifted[i + 1] += x
+            shifted[i] -= k * x
+        basis = shifted
+    scale = math.lcm(*(c.denominator for c in coeffs))
+    return [int(c * scale) for c in reversed(coeffs)]
+
+
+def _certified_irreducible(poly, tries=2, seed=0):
+    """
+    True if poly is proven irreducible (up to its integer content); False if not proven.
+
+    poly is restricted to a random line x_i = a_i + b_i t. If the univariate poly(t) keeps the
+    total degree of poly and is irreducible, poly is irreducible: a factorisation A B of
+    poly would restrict to A(t) B(t) with the full degrees of A and B. The converse does not
+    hold, so False only means that poly must be factored. The seed is fixed, so the result
+    is reproducible.
+    """
+    _, degree = _degrees(poly)
+    if degree <= 1:
+        return True
+    rng = random.Random(seed)
+    n = poly.ring.ngens
+    t = Dummy('t')
+    for _ in range(tries):
+        a = [rng.randint(-(10**6), 10**6) for _ in range(n)]
+        b = [rng.choice([-1, 1]) * rng.randint(1, 10**6) for _ in range(n)]
+        coeffs = _restrict_to_line(poly, a, b, degree)
+        if coeffs[0] == 0:  # the line lowers the degree: try another
+            continue
+        _, factors = Poly(coeffs, t, domain=ZZ).factor_list()
+        factors = [(f, k) for f, k in factors if f.degree() > 0]
+        return len(factors) == 1 and factors[0][1] == 1
+    return False
+
+
 def _reduce_over(numerators, denominator):
     """
     numerator/denominator for each numerator, in cancel()'s normal form.
 
-    When everything is polynomial, the denominator is factored once and each numerator is
-    divided exactly by its factors, as far as that goes; what remains has no common
-    polynomial factor, so only cancel()'s normalisation (integer content, sign) is applied,
-    without a GCD. Otherwise each fraction goes through ``sympy.cancel``.
+    When everything is polynomial, the factors of the denominator are found once (it is
+    usually irreducible, see :func:`_certified_irreducible`), and each numerator is divided
+    exactly by them, as far as its degrees allow; what remains has no common polynomial
+    factor, so only cancel()'s normalisation (integer content, sign) is applied, without a
+    GCD. A fraction that needs none of this is returned as given, without converting it
+    back from the ring. Otherwise each fraction goes through ``sympy.cancel``.
     """
     symbols = denominator.free_symbols.union(*(n.free_symbols for n in numerators))
     if not symbols:
         return [_canon(n / denominator) for n in numerators]
     ring = _ring(symbols)
+    start = time.perf_counter()
     try:
         den_poly = ring.from_expr(denominator)
         num_polys = [ring.from_expr(n) for n in numerators]
     except (ValueError, CoercionFailed):
+        logger.info('control coefficients not polynomial: sympy.cancel each')
         return [_canon(n / denominator) for n in numerators]
+    logger.info(
+        'reduction: %d numerators into the ring in %.1f s; common denominator %d terms, '
+        'degree %d, %d symbols',
+        len(num_polys),
+        time.perf_counter() - start,
+        len(den_poly),
+        _degrees(den_poly)[1],
+        ring.ngens,
+    )
 
-    _, factors = den_poly.factor_list()
+    start = time.perf_counter()
+    if _certified_irreducible(den_poly):
+        factors = [(den_poly, 1)]
+        logger.info(
+            'common denominator irreducible (line test, %.2f s)',
+            time.perf_counter() - start,
+        )
+    else:
+        _, factors = den_poly.factor_list()
+        logger.info(
+            'common denominator factored: %d factors, %.1f s',
+            len(factors),
+            time.perf_counter() - start,
+        )
+    factors = [(f, _degrees(f), k) for f, k in factors]
+
+    start = time.perf_counter()
     reduced = []
-    for num in num_polys:
+    n_divided = 0
+    for expr, num in zip(numerators, num_polys):
+        if not num:
+            reduced.append(S.Zero)
+            continue
         den = den_poly
-        if num:
-            for factor, multiplicity in factors:
-                for _ in range(multiplicity):
-                    quotient, remainder = divmod(num, factor)
-                    if remainder:
-                        break
-                    num = quotient
-                    den = den.exquo(factor)
-        c = ring.domain.gcd(num.content(), den.content()) if num else den.content()
+        divided = False
+        num_degrees = _degrees(num)
+        for factor, factor_degrees, multiplicity in factors:
+            for _ in range(multiplicity):
+                if not _may_divide(num_degrees, factor_degrees):
+                    break
+                quotient, remainder = divmod(num, factor)
+                if remainder:
+                    break
+                num, den = quotient, den.exquo(factor)
+                num_degrees = _degrees(num)
+                divided = True
+        c = ring.domain.gcd(num.content(), den.content())
+        if not divided and c == 1 and den.LC > 0:
+            reduced.append(expr / denominator)
+            continue
+        n_divided += divided
         if c != 1:
             num, den = num.quo_ground(c), den.quo_ground(c)
         if den.LC < 0:
             num, den = -num, -den
-        reduced.append(num.as_expr().expand() / den.as_expr().expand())
+        den_expr = denominator if den == den_poly else den.as_expr()
+        reduced.append(num.as_expr() / den_expr)
+    logger.info(
+        'reduction: %d of %d numerators divided by a factor, %.1f s',
+        n_divided,
+        len(num_polys),
+        time.perf_counter() - start,
+    )
     return reduced
 
 
