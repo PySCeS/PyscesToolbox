@@ -466,7 +466,7 @@ class CPattern(CCBase):
                                        ltxe)
         self.numerator = expression
         self.denominator = denominator.expression
-        self.expression = self.numerator / denominator.expression
+        self._expression = None  # numerator / denominator, built on first use
         self.denominator_object = denominator
         self.parent = parent
 
@@ -477,6 +477,22 @@ class CPattern(CCBase):
         self._percentage = None
         self._str_numerator = None
         self._numerator_symbols = None
+
+    @property
+    def expression(self):
+        """numerator / common denominator as a sympy expression.
+
+        Built on first access: a large model has millions of patterns, and building
+        this product with the full common denominator for each is slow. Values and
+        LaTeX use the numerator and denominator separately.
+        """
+        if self._expression is None:
+            self._expression = self.numerator / self.denominator
+        return self._expression
+
+    @expression.setter
+    def expression(self, value):
+        self._expression = value
 
     def _calc_value(self, subsdict=None, denominator_value=None):
         """Calculates the value of the pattern: numerator / common denominator.

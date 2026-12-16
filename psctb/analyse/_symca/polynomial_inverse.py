@@ -16,7 +16,15 @@ to simplify. Instead:
    kept as a pair (numerator polynomial, single-term denominator). gcd(polynomial, term) is a
    term, so a pair is reduced with exponent minima and one integer gcd, without a
    multivariate polynomial GCD (:func:`_reduce`).
-4. For the ``internal_fixed`` grouping, each control coefficient N / D is reduced by dividing
+4. The control coefficients are numerator / det(E). The numerators (adj(E) and the dependent
+   rows) and det(E) are multiplied by the denominator of det(E), which clears every
+   denominator: they then all become polynomials (:func:`solve_dep`). Only fluxes and, in
+   models with moieties, dependent species occur in these denominators, so the cleared
+   expressions contain fluxes and moiety species as factors in their terms, e.g.
+   ``S1*ecR2_S2*ecR3_S3``. Before 2026-12 the results were divided again by a product of
+   moiety species, which gave terms like ``ecR2_S2/S2`` but put species back into the
+   denominators.
+5. For the ``internal_fixed`` grouping, each control coefficient N / D is reduced by dividing
    N exactly by the factors of D (:func:`make_internals_dict`). D is usually irreducible,
    which a cheap test on a random line usually proves (:func:`_certified_irreducible`);
    only otherwise is D factored. A numerator is divided only if its degrees allow it.
@@ -45,8 +53,9 @@ __all__ = ['PolynomialInverse', 'invert', 'make_internals_dict', 'solve_dep']
 
 logger = logging.getLogger(__name__)
 
-PolynomialInverse = namedtuple('PolynomialInverse', ['ring', 'adjugate'])
-PolynomialInverse.__doc__ = """adj(E) as (numerator, single-term denominator) pairs."""
+PolynomialInverse = namedtuple('PolynomialInverse', ['ring', 'adjugate', 'determinant'])
+PolynomialInverse.__doc__ = """adj(E) and det(E) as (numerator, single-term denominator)
+pairs."""
 
 
 def _sorted_gens(symbols):
@@ -222,9 +231,9 @@ def invert(matrix):
     """
     Exact inverse of the E matrix.
 
-    Returns (inverse, common_denominator): ``inverse`` is a :class:`PolynomialInverse` with
-    adj(E) as reduced (numerator, single-term denominator) pairs, for :func:`solve_dep`;
-    ``common_denominator`` is det(E) as a sympy expression in normal form.
+    Returns a :class:`PolynomialInverse` with adj(E) and det(E) as reduced (numerator,
+    single-term denominator) pairs, for :func:`solve_dep`, which also gives the common
+    denominator as a sympy expression.
     """
     start = time.perf_counter()
     poly_matrix, factors = row_clear(matrix)
@@ -257,28 +266,48 @@ def invert(matrix):
         [_reduce(ring, adj[i][j] * row_terms[j], prod_r) for j in range(n)]
         for i in range(n)
     ]
-    common_denominator = _to_expr(_reduce(ring, det, prod_r))
+    determinant = _reduce(ring, det, prod_r)
     logger.info(
         'adj(E) and det(E) from adj(P): determinant %d terms, %d symbols, %.1f s',
         len(det),
         ring.ngens,
         time.perf_counter() - start,
     )
-    return PolynomialInverse(ring, adjugate), common_denominator
+    return PolynomialInverse(ring, adjugate, determinant)
+
+
+def _clear(ring, pair, term):
+    """
+    A (numerator, single-term denominator) pair times ``term`` as an expanded sympy
+    expression, polynomial if the denominator divides ``term``.
+    """
+    num, den = pair
+    if not num:
+        return S.Zero, True
+    ((monom, coeff),) = term.terms()
+    ((m, c),) = den.terms()
+    quotient = ring.monomial_div(monom, m)
+    if quotient is not None and coeff % c == 0:
+        return num.mul_term((quotient, coeff // c)).as_expr(), True
+    return (_to_expr(pair) * term.as_expr()).expand(), False
 
 
 def solve_dep(inverse, scaledk0, scaledl0, num_ind_fluxes):
     """
-    The control coefficient numerators from the inverse of E.
+    The control coefficient numerators and their common denominator from the inverse of E.
 
-    Returns (cc_sol, cc_i_num) as sympy matrices: ``cc_sol`` stacks the independent flux,
-    dependent flux, independent species and dependent species rows (scaled K0 and L0 give
-    the dependent rows); ``cc_i_num`` holds only the independent rows, i.e. adj(E).
+    Returns (cc_sol, cc_i_num, common_denominator): ``cc_sol`` is a sympy matrix that stacks
+    the independent flux, dependent flux, independent species and dependent species rows
+    (scaled K0 and L0 give the dependent rows); ``cc_i_num`` holds only the independent
+    rows. Every control coefficient is an entry of ``cc_sol`` divided by
+    ``common_denominator``. All of them have been multiplied by the denominator of det(E),
+    which makes them polynomial (step 4 in the module docstring).
     """
     ring = _ring(
         set(inverse.ring.symbols) | scaledk0.free_symbols | scaledl0.free_symbols
     )
     adjugate = [[_lift(ring, p) for p in row] for row in inverse.adjugate]
+    det_num, det_den = _lift(ring, inverse.determinant)
     j_cci, s_cci = adjugate[:num_ind_fluxes], adjugate[num_ind_fluxes:]
 
     def dependent(scaled, block):
@@ -309,16 +338,25 @@ def solve_dep(inverse, scaledk0, scaledl0, num_ind_fluxes):
         time.perf_counter() - start,
     )
     start = time.perf_counter()
-    rows = [[_to_expr(p) for p in row] for row in j_cci + j_ccd + s_cci + s_ccd]
+    rows, n_not_cleared = [], 0
+    for row in j_cci + j_ccd + s_cci + s_ccd:
+        cleared = [_clear(ring, p, det_den) for p in row]
+        n_not_cleared += sum(not ok for _, ok in cleared)
+        rows.append([expr for expr, _ in cleared])
+    common_denominator = det_num.as_expr()
     logger.info(
-        'control coefficient numerators to sympy: %d terms, %.1f s',
+        'control coefficient numerators cleared and converted to sympy: %d terms, %.1f s',
         sum(len(p[0]) for row in j_cci + j_ccd + s_cci + s_ccd for p in row),
         time.perf_counter() - start,
     )
+    if n_not_cleared:
+        logger.warning(
+            '%d control coefficient numerators keep a denominator', n_not_cleared
+        )
     cc_sol = Matrix(rows)
     n_jd = len(j_ccd)
     cc_i_num = Matrix(rows[:num_ind_fluxes] + rows[num_ind_fluxes + n_jd :][: len(s_cci)])
-    return cc_sol, cc_i_num
+    return cc_sol, cc_i_num, common_denominator
 
 
 def _canon(expr):

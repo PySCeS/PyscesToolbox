@@ -4,7 +4,7 @@ from __future__ import unicode_literals
 
 #from re import sub
 from pysces import ModelMap
-from sympy import sympify, nsimplify, fraction
+from sympy import sympify, nsimplify
 from sympy.matrices import Matrix, diag
 from .ccobjects import CCBase, CCoef
 from . import polynomial_inverse
@@ -227,8 +227,8 @@ class SymcaToolBox(object):
         """
         Exact inverse of the E matrix (see ``polynomial_inverse.invert``).
 
-        Returns the adjugate in a form for ``solve_dep`` and the common
-        denominator (the determinant of the matrix) as a sympy expression.
+        Returns the adjugate and the determinant in a form for ``solve_dep``,
+        which gives the control coefficients and their common denominator.
         """
         return polynomial_inverse.invert(matrix)
 
@@ -237,8 +237,10 @@ class SymcaToolBox(object):
         """
         Calculates the dependent control matrices from the inverse of E.
 
-        Returns (cc_sol, cc_i_num): the numerators of all control
-        coefficients and those of the independent ones, as sympy matrices.
+        Returns (cc_sol, cc_i_num, common_denominator): the numerators of
+        all control coefficients and those of the independent ones, as sympy
+        matrices, and their common denominator. All are polynomial (see
+        ``polynomial_inverse.solve_dep``).
         """
         return polynomial_inverse.solve_dep(cc_i_num, scaledk0, scaledl0,
                                             num_ind_fluxes)
@@ -298,34 +300,6 @@ class SymcaToolBox(object):
         # print len(s_ccd)
 
         return cc
-
-    @staticmethod
-    def fix_expressions(cc_num, common_denom_expr):
-        """Clear the denominator of the common denominator from all expressions.
-
-        After ``solve_dep`` the only symbols left in any denominator are the dependent
-        species (models with moieties). The denominator of the common denominator is
-        their product (times numbers), so multiplying the numerators and the common
-        denominator by it makes all of them polynomial, for any number of moieties.
-        The control coefficients (numerator / common denominator) do not change.
-
-        Moiety species therefore appear as factors in the terms, e.g.
-        ``S1*ecR2_S2*ecR3_S3``. Before 2026-12 the result was divided again by a
-        product of moiety species, which gave terms like ``ecR2_S2/S2``, but put
-        species back into the denominators.
-        """
-        cd_num, cd_denom = fraction(common_denom_expr)
-        if type(cc_num) is list:
-            new_cc_num = cc_num[:]
-        else:
-            new_cc_num = cc_num[:, :]
-        if cd_denom == 1 and all(fraction(each)[1] == 1 for each in new_cc_num):
-            # nothing to clear (no moieties); the expressions from ``solve_dep`` are
-            # already expanded
-            return new_cc_num, cd_num
-        for i, each in enumerate(new_cc_num):
-            new_cc_num[i] = (each * cd_denom).expand()
-        return new_cc_num, cd_num.expand()
 
     @staticmethod
     def spawn_cc_objects(mod, cc_names, cc_sol, common_denom_exp, ltxe):

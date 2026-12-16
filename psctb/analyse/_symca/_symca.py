@@ -389,17 +389,13 @@ class Symca(object):
             internal_fixed = self.internal_fixed
 
         def do_symca_internals(self):
-            inverse, common_denom_expr = SMCAtools.invert(self.ematrix)
+            inverse = SMCAtools.invert(self.ematrix)
 
-            cc_sol, CC_i_num = SMCAtools.solve_dep(
+            cc_sol, CC_i_num, common_denom_expr = SMCAtools.solve_dep(
                 inverse,
                 self.scaled_k0,
                 self.scaled_l0,
                 self.num_ind_fluxes
-            )
-
-            cc_sol, common_denom_expr = SMCAtools.fix_expressions(
-                cc_sol, common_denom_expr
             )
 
             cc_sol, common_denom_expr = self._positive_denominator(
@@ -427,7 +423,7 @@ class Symca(object):
                                                           common_denom_expr)
 
                 CC_block_counter = 0
-                # cc_sol and common_denom_expr are polynomial (fix_expressions), so
+                # cc_sol and common_denom_expr are polynomial (solve_dep), so
                 # the blocks are too and need no further fixing
                 for each_common_denom_expr, name_num in simpl_dic.items():
                     name_num[1], each_common_denom_expr = \
