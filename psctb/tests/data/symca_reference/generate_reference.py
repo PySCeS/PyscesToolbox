@@ -1,16 +1,25 @@
 """
 Generate SymCA reference results with the current (SymPy-only) psctb pipeline.
 
-Provenance script for ``moiety2.json``, ``moiety6.json`` and ``moiety8.json``. Their
-original references were produced with maxima (``generate_maxima_reference.py``). Since
-2026-12 SymCA leaves the expressions of models with moieties polynomial: moiety species
-appear as factors (``ATP*ecR1_S1*...``) instead of in denominators (``.../ATP``), so the
-expressions differ as strings but not in value. This script regenerated those three files.
+Provenance script for ``moiety2.json``, ``moiety6.json``, ``moiety8.json`` and
+``lin4ma_4moieties.json``. Their original references were produced with maxima
+(``generate_maxima_reference.py``). Since 2026-12 SymCA leaves the expressions of models
+with moieties polynomial: moiety species appear as factors (``ATP*ecR1_S1*...``) instead
+of in denominators (``.../ATP``), so the expressions differ as strings but not in value.
+This script regenerated those four files.
 
-It also generated ``moiety14.json.gz`` (gzipped afterwards; the script then keeps it
-gzipped), which has no maxima original (only the check against
-pysces MCA applies). branched10 has no reference: its values are checked against pysces
-only, because the reference would be large and slow to generate and compare.
+It also generated three references that have no maxima original, so only the check
+against pysces MCA applies to them; each was gzipped afterwards (the script then keeps it
+gzipped):
+
+- ``moiety14.json.gz``;
+- ``hoefnagel_moiety_ratio.json.gz`` and ``Curien.json.gz``: the maxima pipeline did not
+  finish within 25 minutes for these two published models.
+
+Two models have no reference; their values are checked against pysces only, because the
+reference would be large and slow to generate and compare: branched10, and
+hoefnagel_explicit_moieties, whose control patterns are also checked against those of
+hoefnagel_moiety_ratio (the same model with the moieties written as ratios).
 
 Before it overwrites an existing reference, it checks that every control coefficient
 and every ``internal_fixed`` block is algebraically equal to the existing one
