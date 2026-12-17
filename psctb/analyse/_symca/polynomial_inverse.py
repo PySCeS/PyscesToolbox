@@ -468,7 +468,9 @@ def _reduce_over(numerators, denominator):
     exactly by them, as far as its degrees allow; what remains has no common polynomial
     factor, so only cancel()'s normalisation (integer content, sign) is applied, without a
     GCD. A fraction that needs none of this is returned as given, without converting it
-    back from the ring. Otherwise each fraction goes through ``sympy.cancel``.
+    back from the ring; one that only needs its sign changed (the denominator's leading
+    coefficient is negative) is negated as given, over a negated denominator converted
+    once. Otherwise each fraction goes through ``sympy.cancel``.
     """
     symbols = denominator.free_symbols.union(*(n.free_symbols for n in numerators))
     if not symbols:
@@ -510,6 +512,12 @@ def _reduce_over(numerators, denominator):
     start = time.perf_counter()
     reduced = []
     n_divided = 0
+    # each distinct denominator is converted back from the ring only once
+    den_exprs = {den_poly: denominator}
+    neg_denominator = None
+    if den_poly.LC < 0:
+        neg_denominator = (-den_poly).as_expr()
+        den_exprs[-den_poly] = neg_denominator
     for expr, num in zip(numerators, num_polys):
         if not num:
             reduced.append(S.Zero)
@@ -528,16 +536,22 @@ def _reduce_over(numerators, denominator):
                 num_degrees = _degrees(num)
                 divided = True
         c = ring.domain.gcd(num.content(), den.content())
-        if not divided and c == 1 and den.LC > 0:
-            reduced.append(expr / denominator)
+        if not divided and c == 1:
+            if den.LC > 0:
+                reduced.append(expr / denominator)
+            else:
+                # only the sign changes: negate the given numerator instead of
+                # converting it back from the ring
+                reduced.append(-expr / neg_denominator)
             continue
         n_divided += divided
         if c != 1:
             num, den = num.quo_ground(c), den.quo_ground(c)
         if den.LC < 0:
             num, den = -num, -den
-        den_expr = denominator if den == den_poly else den.as_expr()
-        reduced.append(num.as_expr() / den_expr)
+        if den not in den_exprs:
+            den_exprs[den] = den.as_expr()
+        reduced.append(num.as_expr() / den_exprs[den])
     logger.info(
         'reduction: %d of %d numerators divided by a factor, %.1f s',
         n_divided,
