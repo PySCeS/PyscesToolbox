@@ -1,0 +1,8 @@
+/home/jr/src/git/PyscesToolbox/psctb/latextools/_expressions.py:218: SyntaxWarning: "\," is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\,"? A raw string is also an option.
+  n_prc = '\,^{%s}R^{%s}_{%s}' % (min_(back_reaction),
+/home/jr/src/git/PyscesToolbox/psctb/latextools/_expressions.py:229: SyntaxWarning: "\," is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\,"? A raw string is also an option.
+  n_prc = '\,^{%s}R^{J%s}_{%s}' % (min_(back_reaction),
+WARNING: Couldn't create 'pysces._pyshoefnagelexplicitmoieties_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyshoefnagelexplicitmoieties_parsetab.py'
+WARNING: Couldn't create 'pysces._pyshoefnagelmoietyratio_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyshoefnagelmoietyratio_parsetab.py'
+WARNING: Couldn't create 'pysces._pyslin5hill_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin5hill_parsetab.py'
+WARNING: Couldn't create 'pysces._pyshoefnagel1_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyshoefnagel1_parsetab.py'

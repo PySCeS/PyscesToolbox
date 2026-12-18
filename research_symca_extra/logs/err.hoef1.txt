@@ -1,0 +1,16 @@
+18:31:26 run_symca INFO hoefnagel1: loading model, doState (peak RSS 272 MB)
+WARNING: Couldn't create 'pysces._pyshoefnagel1_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyshoefnagel1_parsetab.py'
+Req: v_3:1: RuntimeWarning: invalid value encountered in scalar power
+18:31:26 run_symca INFO hoefnagel1: do_symca start (peak RSS 280 MB)
+18:31:27 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+18:31:29 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 14x14 matrix: 6470 minors, 1.7 s
+18:31:30 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 8648 terms, 59 symbols, 1.3 s
+18:31:31 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 11 rows, 1.3 s
+18:32:28 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 562016 terms, 56.7 s
+18:33:00 psctb.analyse._symca.polynomial_inverse INFO reduction: 350 numerators into the ring in 26.4 s; common denominator 8648 terms, degree 17, 59 symbols
+18:33:00 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.18 s)
+18:38:05 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 350 numerators divided by a factor, 305.2 s
+18:38:15 run_symca INFO hoefnagel1: do_symca done in 408.66 s (peak RSS 1796 MB)
+18:38:15 run_symca INFO hoefnagel1: values of 350 CCs (peak RSS 1796 MB)
+18:40:04 run_symca INFO hoefnagel1: block 0 values (peak RSS 2088 MB)
+18:43:17 run_symca INFO hoefnagel1: denominator check (peak RSS 2330 MB)

@@ -1,0 +1,2 @@
+WARNING: Couldn't create 'pysces._pysCurien_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysCurien_parsetab.py'
+WARNING: Couldn't create 'pysces._pysCurienetal2009def_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysCurienetal2009def_parsetab.py'

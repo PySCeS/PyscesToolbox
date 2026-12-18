@@ -1,0 +1,13 @@
+18:58:14 run_nofix INFO hoefnagel1: loading model, doState (peak RSS 272 MB)
+WARNING: Couldn't create 'pysces._pyshoefnagel1_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyshoefnagel1_parsetab.py'
+Req: v_3:1: RuntimeWarning: invalid value encountered in scalar power
+18:58:14 run_nofix INFO hoefnagel1: do_symca start (internal_fixed=False) (peak RSS 285 MB)
+18:58:14 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+18:58:16 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 14x14 matrix: 6470 minors, 1.5 s
+18:58:17 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 8648 terms, 59 symbols, 1.2 s
+18:58:18 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 11 rows, 1.2 s
+18:59:04 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 562016 terms, 45.4 s
+18:59:06 run_nofix INFO hoefnagel1: do_symca done in 52.31 s (peak RSS 1189 MB)
+18:59:47 run_nofix INFO hoefnagel1: saved (peak RSS 1367 MB)
+18:59:47 run_nofix INFO hoefnagel1: values (peak RSS 1367 MB)
+19:01:25 run_nofix INFO hoefnagel1: values done (peak RSS 1506 MB)

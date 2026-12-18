@@ -1,0 +1,16 @@
+18:31:27 run_symca INFO Curien_et_al_2009_def: loading model, doState (peak RSS 272 MB)
+WARNING: Couldn't create 'pysces._pysCurienetal2009def_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysCurienetal2009def_parsetab.py'
+18:31:27 run_symca INFO Curien_et_al_2009_def: do_symca start (peak RSS 280 MB)
+18:31:28 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+18:31:28 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 16x16 matrix: 8452 minors, 0.4 s
+18:31:28 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 1252 terms, 45 symbols, 0.2 s
+18:31:28 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 7 rows, 0.1 s
+18:31:34 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 83472 terms, 5.8 s
+18:31:38 psctb.analyse._symca.polynomial_inverse INFO reduction: 368 numerators into the ring in 2.9 s; common denominator 1252 terms, degree 13, 45 symbols
+18:31:38 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.02 s)
+18:32:14 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 368 numerators divided by a factor, 36.0 s
+18:32:15 run_symca INFO Curien_et_al_2009_def: do_symca done in 47.63 s (peak RSS 452 MB)
+18:32:15 run_symca INFO Curien_et_al_2009_def: values of 368 CCs (peak RSS 452 MB)
+18:32:27 run_symca INFO Curien_et_al_2009_def: block 0 values (peak RSS 469 MB)
+18:32:51 run_symca INFO Curien_et_al_2009_def: denominator check (peak RSS 523 MB)
+18:38:17 run_symca INFO Curien_et_al_2009_def: finished (peak RSS 600 MB)

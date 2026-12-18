@@ -1,0 +1,135 @@
+WARNING: Couldn't create 'pysces._pysJoesModel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysJoesModel_parsetab.py'
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 5x5 matrix: 67 minors, 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 8 terms, 11 symbols, 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 3 rows, 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 98 terms, 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO reduction: 40 numerators into the ring in 0.0 s; common denominator 8 terms, degree 4, 11 symbols
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 40 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysbranchcycle_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranchcycle_parsetab.py'
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 7x7 matrix: 317 minors, 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 35 terms, 19 symbols, 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 4 rows, 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 743 terms, 0.0 s
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO reduction: 77 numerators into the ring in 0.0 s; common denominator 35 terms, degree 7, 19 symbols
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:53 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 77 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysbranched4_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched4_parsetab.py'
+20:39:54 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:54 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 9x9 matrix: 666 minors, 0.0 s
+20:39:54 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 63 terms, 22 symbols, 0.0 s
+20:39:54 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 4 rows, 0.0 s
+20:39:54 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 1661 terms, 0.1 s
+20:39:54 psctb.analyse._symca.polynomial_inverse INFO reduction: 117 numerators into the ring in 0.1 s; common denominator 63 terms, degree 7, 22 symbols
+20:39:54 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:54 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 117 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyschain8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain8_parsetab.py'
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 8x8 matrix: 245 minors, 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 9 terms, 15 symbols, 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 7 rows, 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 282 terms, 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO reduction: 120 numerators into the ring in 0.0 s; common denominator 9 terms, degree 7, 15 symbols
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 120 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyschain10_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain10_parsetab.py'
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 10x10 matrix: 449 minors, 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 11 terms, 19 symbols, 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 9 rows, 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 512 terms, 0.0 s
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO reduction: 190 numerators into the ring in 0.0 s; common denominator 11 terms, degree 9, 19 symbols
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 190 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyschain12_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyschain12_parsetab.py'
+20:39:57 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:57 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 12x12 matrix: 741 minors, 0.0 s
+20:39:57 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 13 terms, 23 symbols, 0.0 s
+20:39:57 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 11 rows, 0.0 s
+20:39:57 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 838 terms, 0.0 s
+20:39:57 psctb.analyse._symca.polynomial_inverse INFO reduction: 276 numerators into the ring in 0.0 s; common denominator 13 terms, degree 11, 23 symbols
+20:39:57 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:57 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 276 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysexamplemodel_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysexamplemodel_parsetab.py'
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 3x3 matrix: 15 minors, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 3 terms, 6 symbols, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 1 rows, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 15 terms, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO reduction: 12 numerators into the ring in 0.0 s; common denominator 3 terms, degree 2, 6 symbols
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 12 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyslin4fb_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin4fb_parsetab.py'
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 4x4 matrix: 37 minors, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 5 terms, 7 symbols, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 3 rows, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 46 terms, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO reduction: 28 numerators into the ring in 0.0 s; common denominator 5 terms, degree 3, 7 symbols
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 28 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyslin4ma4moieties_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin4ma4moieties_parsetab.py'
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 4x4 matrix: 46 minors, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 84 terms, 21 symbols, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 7 rows, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 748 terms, 0.0 s
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO reduction: 44 numerators into the ring in 0.0 s; common denominator 84 terms, degree 7, 21 symbols
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:58 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 44 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pyslin5hill_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyslin5hill_parsetab.py'
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 5x5 matrix: 66 minors, 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 7 terms, 9 symbols, 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 4 rows, 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 89 terms, 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO reduction: 45 numerators into the ring in 0.0 s; common denominator 7 terms, degree 4, 9 symbols
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 45 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysmoiety2_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety2_parsetab.py'
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 7x7 matrix: 137 minors, 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 40 terms, 22 symbols, 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 7 rows, 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 800 terms, 0.0 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO reduction: 98 numerators into the ring in 0.0 s; common denominator 40 terms, degree 7, 22 symbols
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO common denominator factored: 2 factors, 0.1 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO reduction: 58 of 98 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysmoiety6_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety6_parsetab.py'
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 7x7 matrix: 166 minors, 0.0 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 24 terms, 28 symbols, 0.0 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 7 rows, 0.0 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 612 terms, 0.0 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO reduction: 98 numerators into the ring in 0.0 s; common denominator 24 terms, degree 8, 28 symbols
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.00 s)
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 98 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysmoiety8_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety8_parsetab.py'
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 9x9 matrix: 349 minors, 0.0 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 32 terms, 36 symbols, 0.0 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 9 rows, 0.0 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 1328 terms, 0.1 s
+20:40:01 psctb.analyse._symca.polynomial_inverse INFO reduction: 162 numerators into the ring in 0.0 s; common denominator 32 terms, degree 10, 36 symbols
+20:40:01 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.01 s)
+20:40:01 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 162 numerators divided by a factor, 0.0 s
+WARNING: Couldn't create 'pysces._pysmoiety14_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysmoiety14_parsetab.py'
+20:40:02 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.1 s
+20:40:02 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 15x15 matrix: 1618 minors, 0.1 s
+20:40:02 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 56 terms, 60 symbols, 0.0 s
+20:40:02 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 15 rows, 0.0 s
+20:40:02 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 6356 terms, 0.4 s
+20:40:03 psctb.analyse._symca.polynomial_inverse INFO reduction: 450 numerators into the ring in 0.2 s; common denominator 56 terms, degree 16, 60 symbols
+20:40:03 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.02 s)
+20:40:03 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 450 numerators divided by a factor, 0.1 s
+WARNING: Couldn't create 'pysces._pysbranched6_parsetab'. [Errno 30] Read-only file system: '/tmp/_pysbranched6_parsetab.py'
+20:40:11 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:40:11 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 14x14 matrix: 7660 minors, 0.2 s
+20:40:11 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 703 terms, 35 symbols, 0.1 s
+20:40:11 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 6 rows, 0.1 s
+20:40:13 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 32212 terms, 1.6 s
+20:40:13 psctb.analyse._symca.polynomial_inverse INFO reduction: 280 numerators into the ring in 0.7 s; common denominator 703 terms, degree 11, 35 symbols
+20:40:13 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.01 s)
+20:40:14 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 280 numerators divided by a factor, 0.1 s

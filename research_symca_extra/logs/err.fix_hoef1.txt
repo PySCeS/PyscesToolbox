@@ -1,0 +1,10 @@
+WARNING: Couldn't create 'pysces._pyshoefnagel1_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyshoefnagel1_parsetab.py'
+Req: v_3:1: RuntimeWarning: invalid value encountered in scalar power
+20:39:56 psctb.analyse._symca.polynomial_inverse INFO E matrix rows cleared: 0.0 s
+20:39:57 psctb.analyse._symca.polynomial_inverse INFO adjugate and determinant of the 14x14 matrix: 6470 minors, 1.6 s
+20:39:59 psctb.analyse._symca.polynomial_inverse INFO adj(E) and det(E) from adj(P): determinant 8648 terms, 59 symbols, 1.3 s
+20:40:00 psctb.analyse._symca.polynomial_inverse INFO dependent control coefficients: 11 rows, 1.3 s
+20:40:51 psctb.analyse._symca.polynomial_inverse INFO control coefficient numerators cleared and converted to sympy: 562016 terms, 50.5 s
+20:41:20 psctb.analyse._symca.polynomial_inverse INFO reduction: 350 numerators into the ring in 24.4 s; common denominator 8648 terms, degree 17, 59 symbols
+20:41:20 psctb.analyse._symca.polynomial_inverse INFO common denominator irreducible (line test, 0.18 s)
+20:41:28 psctb.analyse._symca.polynomial_inverse INFO reduction: 0 of 350 numerators divided by a factor, 8.2 s

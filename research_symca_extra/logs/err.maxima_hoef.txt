@@ -1,0 +1,4 @@
+/home/jr/src/git/PyscesToolbox/psctb/utils/misc/_misc.py:410: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if type is 'mca':
+WARNING: Couldn't create 'pysces._pyshoefnagelmoietyratio_parsetab'. [Errno 30] Read-only file system: '/tmp/_pyshoefnagelmoietyratio_parsetab.py'
+Req: v_12:1: RuntimeWarning: invalid value encountered in scalar power
