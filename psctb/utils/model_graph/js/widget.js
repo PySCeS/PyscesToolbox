@@ -92,7 +92,7 @@ function render({ model, el }) {
       .text(text)
       .on('click', onClick);
 
-  let nodes = [];
+  let nodes = []; // also read by gravity() below
   let links = [];
   const byId = new Map();
 
@@ -102,7 +102,19 @@ function render({ model, el }) {
       .id((d) => d.id)
       .distance((d) => (isNum(d.distance) ? d.distance : 30))
       .strength((d) => (isNum(d.strength) ? d.strength : 0.3)))
+    .force('gravity', gravity)
     .on('tick', draw);
+
+  // d3 v3's force layout pulled every node towards the centre (gravity 0.1); d3 v7 has
+  // no such default, so free nodes would drift out of view.
+  function gravity(alpha) {
+    const cx = model.get('width') / 2;
+    const cy = (model.get('height') - 30) / 2;
+    for (const d of nodes) {
+      d.vx += (cx - d.x) * 0.1 * alpha;
+      d.vy += (cy - d.y) * 0.1 * alpha;
+    }
+  }
 
   function pin(d) {
     if (d.fixed) {
