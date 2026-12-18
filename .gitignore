@@ -17,3 +17,4 @@ tk_test.py
 *.sublime-workspace
 temp
 /test_notebooks
+/js/node_modules/

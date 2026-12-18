@@ -1,0 +1,14 @@
+{
+  "name": "psctb-d3-bundle",
+  "private": true,
+  "version": "1.0.0",
+  "description": "One-off build of the d3 subset vendored as psctb/utils/model_graph/js/d3.bundle.js (see README.md)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "d3": "7.9.2",
+    "esbuild": "0.28.2"
+  }
+}
