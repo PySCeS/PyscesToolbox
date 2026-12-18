@@ -3,9 +3,33 @@ from __future__ import absolute_import
 from __future__ import unicode_literals
 
 from sympy import latex, sympify, Symbol
+from sympy.printing.conventions import split_super_sub
 import sys
 
 __all__ = ['LatexExpr']
+
+# Bases of the symbol names built in LatexExpr that are printed as Greek letters.
+_GREEK_BASES = {'varepsilon': '\\varepsilon'}
+
+
+def _symbol_latex(name):
+    """
+    LaTeX for a symbol name, split into base, superscripts (``__``) and subscripts
+    (``_``) as sympy's latex() does, but without its name translation: sympy would
+    print a name ending in a modifier such as ``cal``, ``abs``, ``dot`` or ``bar`` with
+    that modifier (ACAL as \\mathcal{A}) and a name that spells a Greek letter as that
+    letter (Pi as \\Pi). Model names are printed verbatim; only the bases in
+    _GREEK_BASES become Greek letters.
+    """
+    if '{' in name:
+        return name
+    base, supers, subs = split_super_sub(name)
+    tex = _GREEK_BASES.get(base, base)
+    if supers:
+        tex += '^{' + ' '.join(supers) + '}'
+    if subs:
+        tex += '_{' + ' '.join(subs) + '}'
+    return tex
 
 
 def min_(string):
@@ -262,17 +286,22 @@ class LatexExpr(object):
         if self._term_types and not self._added_tk:
             self._add_tk_subs()
 
+        # Symbols, not strings: subs() would sympify a string, turning a model name
+        # such as E, I or S into a sympy object (Euler's number, the imaginary unit,
+        # the singleton registry).
         for each in needed_symbols:
-            each = str(each)
-            if each[:2] == 'CP':
-                smaller_dict[each] = each
-            elif each in self.subs_dict:
-                smaller_dict[each] = self.subs_dict[each]
+            if each.name in self.subs_dict:
+                smaller_dict[each] = Symbol(self.subs_dict[each.name])
 
         # using smaller_dict here instead of self.subs_dict
-        latex_expr = latex(expression.subs(smaller_dict),
-                           long_frac_ratio=10,
-                           mul_symbol=mul_symbol)
+        expression = expression.subs(smaller_dict)
+        symbol_names = {s: _symbol_latex(s.name) for s in expression.atoms(Symbol)}
+        latex_expr = latex(
+            expression,
+            long_frac_ratio=10,
+            mul_symbol=mul_symbol,
+            symbol_names=symbol_names,
+        )
 
         for k, v in self.prc_subs.items():
             latex_expr = latex_expr.replace(k, v)
